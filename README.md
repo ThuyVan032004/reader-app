@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# Margin — a warm reader for small, repeatable reading
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Margin is a mobile-first reading app demo built with Expo and React Native. It is designed around one
+idea: **a reading habit is built by returning, not by reading more**. Every screen is tuned to lower the
+friction of opening a book and to make a short session feel like enough.
 
-## Get started
+The demo runs on iOS and Android with original sample books and PDF/EPUB import from device storage.
 
-1. Install dependencies
+## What you can try
 
-   ```bash
-   npm install
-   ```
+- **Log in or create an account** — any username with 3+ characters and a password with 8+ characters.
+- **Shelf** — search by title or author, import a PDF or EPUB from this device, and open the account
+  menu.
+- **Reader** — three reading palettes (paper, sepia, night), adjustable serif size and line spacing,
+  bookmarks, highlights in three muted inks, and margin notes. Press and drag across a passage to
+  highlight just that range.
+- **Rhythm** — current and best streak, a seven-day row, this week's minutes, and goal settings for daily
+  minutes or weekly reading days, plus a demo reminder.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # then press i or a
+npx tsc --noEmit        # typecheck
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`npm run lint` is not configured yet — `npx expo lint` will set up ESLint on first run.
 
-### Other setup steps
+## Stack
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Expo SDK 58, React Native 0.88, React 19, TypeScript strict
+- Expo Router with typed routes and protected routes
+- Jotai for app state
+- No other UI or icon dependencies: `expo-symbols` provides platform icons, and layout,
+  progress, and heatmaps use plain views
 
-## Learn more
+## Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+src/app/          route entries only
+src/screens/      screen implementations (barrel: ./index.ts)
+  reader/         reader screen: shell, parts, sheets/, styles
+  guardians/      guardians screen: shell, sheet, styles
+src/components/   app-specific components (barrel: ./index.ts)
+  common/         base primitives — text, button, icon, inputs, overlays (barrel: ./index.ts)
+  streak/         streak card — hero, calendar, goal, flame (barrel: ./index.ts)
+src/store/        Jotai atoms (barrel: ./index.ts)
+  shelf/          books and annotations atoms (barrel: ./index.ts)
+src/constants/    design tokens (barrel: ./index.ts)
+src/lib/          date, streak, and copy helpers (barrel: ./index.ts)
+  streak/         protection, calendar, stats
+src/data/         sample books, chapters, annotations, streak log
+src/types/        domain types
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+`docs/design-system.md` documents the visual system, screen specs, the streak model, and what a real
+PDF/EPUB implementation needs.

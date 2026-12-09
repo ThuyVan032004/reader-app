@@ -41,3 +41,16 @@ example
 # generated native folders
 /ios
 /android
+
+# coding agents
+.opencode/
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# documentation
+docs/
+# Telegram progress reports (local secrets and state)
+.claude/hooks/telegram.env
+.claude/hooks/.report-state.json
+.claude/hooks/telegram-report.log

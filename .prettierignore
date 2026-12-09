@@ -1,0 +1,12 @@
+node_modules/
+dist/
+ios/
+android/
+.expo/
+expo-env.d.ts
+figma/
+.claude/
+.opencode/
+.idea/
+package-lock.json
+assets/**/*.json
