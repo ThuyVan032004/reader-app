@@ -237,6 +237,8 @@ export const ReaderLayout = {
   outlineDashMutedOpacity: 0.45,
   pdfPageWidth: 390,
   pdfPageHeight: 552,
+  contentsSheetTop: 300,
+  contentsSheetHeader: 80,
 } as const;
 
 /** Tolerance (in percent points) for treating a saved bookmark as the current spot. */

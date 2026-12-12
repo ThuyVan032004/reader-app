@@ -12,6 +12,9 @@ export const GuardiansMetrics = {
   emptyRingSize: 92,
   emptyCopyMaxWidth: 240,
   chipPaddingY: 3,
-  devotionSize: 17,
-  devotionLeading: 24,
+  chipPaddingX: 6,
+  chipGap: 3,
+  abilityLeading: 19,
+  introLeading: 17,
+  denCellHeight: 128,
 } as const;

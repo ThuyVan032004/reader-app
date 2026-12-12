@@ -1,20 +1,24 @@
 import { Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
-import { AppLayout } from '@/components';
+import { AppLayout, AppTabBar } from '@/components';
 import { Screens } from '@/constants';
-import { useTheme } from '@/hooks';
 
 export default function TabsLayout() {
-  const colors = useTheme();
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.inkMuted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
       }}
+      tabBar={({ state, descriptors, navigateToTab }) => (
+        <AppTabBar
+          items={state.routes.map((route, index) => ({
+            key: route.key,
+            label: descriptors[route.key].options.title ?? route.name,
+            icon: Screens[index].icon,
+            selected: state.index === index,
+            onPress: () => navigateToTab(route.key),
+          }))}
+        />
+      )}
       screenLayout={({ children }) => <AppLayout>{children}</AppLayout>}
     >
       {Screens.map((screen) => (
@@ -23,13 +27,6 @@ export default function TabsLayout() {
           name={screen.route}
           options={{
             title: screen.title,
-            tabBarIcon: ({ focused, color, size }) => (
-              <SymbolView
-                name={focused ? screen.tabBarIcon.sf.selected : screen.tabBarIcon.sf.default}
-                tintColor={color}
-                size={size}
-              />
-            ),
           }}
         />
       ))}

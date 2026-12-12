@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { AppButton, AppChip, AppModal, AppPicker, AppText } from '@/components';
+import { AppBottomSheet, AppButton, AppChip, AppScrollSelect, AppText } from '@/components';
 
 import { DAILY_GOAL_OPTIONS, DAYS_PER_WEEK_OPTIONS } from '@/constants';
 
@@ -51,8 +51,14 @@ export function RhythmScreen() {
 
       <StreakCard stats={stats} goal={goal} />
 
-      <AppModal visible={settingsOpen} onClose={() => setSettingsOpen(false)} title="Reading rhythm" closeText="Close">
-        <AppText variant="label" color="inkMuted">
+      <AppBottomSheet
+        visible={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        title="Reading rhythm"
+        subtitle="Shape a goal you can keep, not one you have to chase."
+        footer={<AppButton label="Save goal" iconLeft="check" onPress={saveSettings} />}
+      >
+        <AppText variant="label" color="inkMuted" style={[styles.sheetLabel, styles.sheetLabelFirst]}>
           Minimum per reading day
         </AppText>
         <View style={styles.chipWrap}>
@@ -61,33 +67,31 @@ export function RhythmScreen() {
               key={minutes}
               label={formatMinutes(minutes)}
               selected={draftDaily === minutes}
-              tone="accent"
+              tone={draftDaily === minutes ? 'accent' : 'neutral'}
               onPress={() => setDraftDaily(minutes)}
             />
           ))}
         </View>
-        <AppText variant="caption" color="inkMuted">
+        <AppText variant="caption" color="inkMuted" style={styles.sheetNote}>
           30 seconds counts. The minimum only sets the ring — showing up keeps the streak.
         </AppText>
 
-        <AppText variant="label" color="inkMuted">
+        <AppText variant="label" color="inkMuted" style={styles.sheetLabel}>
           Reading days per week
         </AppText>
-        <AppPicker
+        <AppScrollSelect
           accessibilityLabel="Reading days per week"
           options={DAYS_PER_WEEK_OPTIONS.map((days) => ({
-            label: String(days),
+            label: `${days} ${days === 1 ? 'day' : 'days'} per week`,
             value: days as number,
           }))}
           value={draftDays}
           onChange={setDraftDays}
         />
-        <AppText variant="caption" color="inkMuted">
+        <AppText variant="caption" color="inkMuted" style={styles.sheetNote}>
           Rest days are part of the rhythm. The weekly target is what matters.
         </AppText>
-
-        <AppButton label="Save goal" onPress={saveSettings} iconLeft="check" />
-      </AppModal>
+      </AppBottomSheet>
     </View>
   );
 }

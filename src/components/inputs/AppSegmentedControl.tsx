@@ -1,7 +1,7 @@
 import NativeSegmentedControl, { type SegmentedControlProps } from '@react-native-segmented-control/segmented-control';
 import type { ComponentType } from 'react';
 
-import { Radius, Space, textStyles } from '@/constants';
+import { Control, Radius, Space, textStyles } from '@/constants';
 import { useTheme } from '@/hooks';
 
 // Package typings lose `props` under React 19 types (TS2607/TS2786).
@@ -34,9 +34,16 @@ export function AppSegmentedControl({ values, selectedIndex, onChange, accessibi
       tintColor={colors.surface}
       fontStyle={{ ...font, color: colors.inkMuted }}
       activeFontStyle={{ ...font, color: colors.ink }}
-      sliderStyle={{ borderRadius: Radius.full }}
+      sliderStyle={{
+        borderRadius: Radius.full,
+        top: Space.xs,
+        bottom: Space.xs,
+        borderWidth: 0,
+        elevation: 0,
+        shadowOpacity: 0,
+      }}
       style={{
-        height: Space.huge,
+        height: Control.segmented,
         paddingHorizontal: Space.xxs,
         borderRadius: Radius.full,
         backgroundColor: colors.surfaceSunken,

@@ -1,19 +1,22 @@
+import { useSetAtom } from 'jotai';
 import { View } from 'react-native';
 
-import { AppAvatar, AppButton, AppText } from '@/components';
+import { AppAvatar, AppButton, AppCard, AppSwitch, AppText } from '@/components';
 import { Space } from '@/constants';
-import { useTheme } from '@/hooks';
+import { useColorScheme, useTheme } from '@/hooks';
+import { themePreferenceAtom } from '@/store';
 import { styles } from './styles';
 
 export type AccountPanelProps = {
   displayName: string;
   readingSince: string;
-  onGoals: () => void;
   onSignOut: () => void;
 };
 
-export function AccountPanel({ displayName, readingSince, onGoals, onSignOut }: AccountPanelProps) {
+export function AccountPanel({ displayName, readingSince, onSignOut }: AccountPanelProps) {
   const colors = useTheme();
+  const scheme = useColorScheme();
+  const setPreference = useSetAtom(themePreferenceAtom);
 
   return (
     <View style={styles.accountPanel}>
@@ -27,7 +30,22 @@ export function AccountPanel({ displayName, readingSince, onGoals, onSignOut }: 
         </View>
       </View>
 
-      <AppButton label="Reading rhythm & goals" variant="secondary" iconLeft="flame" onPress={onGoals} />
+      <AppCard style={styles.themeCard}>
+        <View style={styles.themeRow}>
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong">Dark mode</AppText>
+            <AppText variant="caption" color="inkMuted" style={styles.themeCaption}>
+              Switch the whole app between light and dark.
+            </AppText>
+          </View>
+          <AppSwitch
+            value={scheme === 'dark'}
+            onChange={(on) => setPreference(on ? 'dark' : 'light')}
+            accessibilityLabel="Dark mode"
+          />
+        </View>
+      </AppCard>
+
       <AppButton label="Sign out" variant="danger" iconLeft="signOut" onPress={onSignOut} />
     </View>
   );

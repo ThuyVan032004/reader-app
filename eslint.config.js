@@ -7,6 +7,7 @@ const SCREEN_AND_ROUTE_FILES = ['src/screens/**/*.{ts,tsx}', 'src/app/**/*.{ts,t
 const SCREEN_COMPONENT_FILES = ['src/screens/**/*.tsx'];
 const STYLED_SOURCE_FILES = ['src/**/*.{ts,tsx}'];
 const NODE_SCRIPT_FILES = ['scripts/**/*.{js,cjs,mjs}', '*.config.{js,cjs,mjs}'];
+const FORM_COMPONENT_FILES = ['src/components/forms/**'];
 
 const NODE_GLOBALS = {
   __dirname: 'readonly',
@@ -44,7 +45,7 @@ const rawPrimitiveImports = [
   {
     name: 'react-native',
     importNames: ['TextInput'],
-    message: sharedComponentMessage('AppTextInput / AppSearch'),
+    message: sharedComponentMessage('AppTextInput (inside AppForm) / AppSearch'),
   },
   {
     name: 'react-native',
@@ -61,10 +62,6 @@ const rawPrimitiveImports = [
     importNames: ['useColorScheme'],
     message:
       "Resolve colors through useTheme() (or useColorScheme) from '@/hooks' (.claude/rules/styling.md; CLAUDE.md > Rules).",
-  },
-  {
-    name: '@react-native-picker/picker',
-    message: sharedComponentMessage('AppPicker'),
   },
   {
     name: '@react-native-segmented-control/segmented-control',
@@ -88,6 +85,14 @@ const atomCreatorPatterns = [
   },
 ];
 
+const formLibraryPatterns = [
+  {
+    group: ['react-hook-form', 'react-hook-form/*', '@hookform/resolvers', '@hookform/resolvers/*'],
+    message:
+      "Build forms with AppForm and AppTextInput from '@/components'; react-hook-form and @hookform/resolvers are imported only in src/components/forms/ (.claude/rules/screens.md).",
+  },
+];
+
 const ROOT_LAYOUT_FILE = 'src/app/_layout.tsx';
 const COVER_PALETTE_FILE = 'src/screens/shelf/shelf.helper.ts';
 
@@ -98,7 +103,7 @@ const withoutRestriction = (name, importName) =>
 
 const screenAndRouteImportRule = (paths) => [
   'error',
-  { paths, patterns: [...navigationImportPatterns, ...atomCreatorPatterns] },
+  { paths, patterns: [...navigationImportPatterns, ...atomCreatorPatterns, ...formLibraryPatterns] },
 ];
 
 const HEX_COLOR = '/^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/';
@@ -204,8 +209,21 @@ module.exports = defineConfig([
     },
   },
   {
+    files: CODE_FILES,
+    ignores: FORM_COMPONENT_FILES,
+    rules: {
+      'no-restricted-imports': ['error', { patterns: formLibraryPatterns }],
+    },
+  },
+  {
     files: STYLED_SOURCE_FILES,
-    ignores: ['src/store/**'],
+    ignores: ['src/store/**', ...FORM_COMPONENT_FILES],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [...atomCreatorPatterns, ...formLibraryPatterns] }],
+    },
+  },
+  {
+    files: FORM_COMPONENT_FILES,
     rules: {
       'no-restricted-imports': ['error', { patterns: atomCreatorPatterns }],
     },

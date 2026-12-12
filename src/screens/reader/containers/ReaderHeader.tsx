@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppButton, AppProgressBar, AppText } from '@/components';
 import type { ReadingPalette } from '@/constants';
-import { BOOKMARK_THRESHOLD, ReaderControl, ReaderLayout, Space } from '@/constants';
+import { BOOKMARK_THRESHOLD, Control, ReaderControl, ReaderLayout, Space } from '@/constants';
 
 import { findChapterTitle } from '../engine';
 import { createId } from '../reader.helper';
@@ -59,7 +59,7 @@ export function ReaderHeader({ book, location, toc, bookmarks, palette, onBookma
       style={[
         styles.topBar,
         {
-          paddingTop: insets.top + Space.xl,
+          paddingTop: insets.top + Space.sm,
           backgroundColor: palette.surface,
           borderBottomColor: palette.border,
         },
@@ -86,7 +86,7 @@ export function ReaderHeader({ book, location, toc, bookmarks, palette, onBookma
         <AppButton
           variant="plain"
           iconLeft={bookmarked ? 'bookmark' : 'bookmarkOutline'}
-          iconSize={ReaderControl.headerIcon}
+          iconSize={Control.iconButtonIcon}
           size={ReaderControl.headerButton}
           tint={bookmarked ? palette.accent : palette.text}
           accessibilityLabel={bookmarked ? 'Remove bookmark' : 'Bookmark this spot'}

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppIcon, AppPressable, AppText } from '@/components';
-import { ReaderControl, ReaderType } from '@/constants';
+import { ReaderControl, ReaderLayout, ReaderType, Space } from '@/constants';
 import { useTheme } from '@/hooks';
 
 import { findTocPath } from '../engine';
@@ -12,14 +13,15 @@ import { pluralize, countSections } from '../reader.helper';
 import { styles } from './styles';
 
 export type ContentsPanelProps = {
-  bookTitle: string;
   toc: TocEntry[];
   position: ReaderPosition;
   onSelect: (target: ReaderPosition) => void;
 };
 
-export function ContentsPanel({ bookTitle, toc, position, onSelect }: ContentsPanelProps) {
+export function ContentsPanel({ toc, position, onSelect }: ContentsPanelProps) {
   const colors = useTheme();
+  const { height: windowHeight } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const activePath = findTocPath(toc, position).map((entry) => entry.id);
   const [currentChapterId, currentSectionId, currentSubsectionId] = activePath;
   const [expandedChapter, setExpandedChapter] = useState<string | undefined>(currentChapterId);
@@ -54,10 +56,15 @@ export function ContentsPanel({ bookTitle, toc, position, onSelect }: ContentsPa
   }
 
   return (
-    <>
-      <AppText variant="small" color="inkMuted">
-        {bookTitle} · {pluralize(toc.length, 'chapter')}
-      </AppText>
+    <View
+      style={[
+        styles.contentsPanel,
+        {
+          minHeight:
+            windowHeight - ReaderLayout.contentsSheetTop - ReaderLayout.contentsSheetHeader - insets.bottom - Space.sm,
+        },
+      ]}
+    >
       {toc.map((chapter, index) => {
         const hasSections = chapter.children.length > 0;
         const expanded = hasSections && expandedChapter === chapter.id;
@@ -129,6 +136,6 @@ export function ContentsPanel({ bookTitle, toc, position, onSelect }: ContentsPa
           </View>
         );
       })}
-    </>
+    </View>
   );
 }

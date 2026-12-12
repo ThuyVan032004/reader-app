@@ -86,3 +86,7 @@ export function standaloneNoteAnchor(
   const pageIndex = textSelection.position.kind === 'page' ? textSelection.position.pageIndex : 0;
   return { kind: 'page', pageIndex };
 }
+
+export function noteFormDefaults(note: ReaderNote | undefined): Pick<ReaderNote, 'content'> {
+  return { content: note?.content ?? '' };
+}

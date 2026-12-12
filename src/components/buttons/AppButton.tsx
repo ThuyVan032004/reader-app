@@ -63,7 +63,7 @@ export function AppButton({
 }: AppButtonProps) {
   const colors = useTheme();
   const variantStyle = buttonStyles(colors)[variant];
-  const iconColor = tint ?? variantStyle.icon;
+  const iconColor = disabled ? colors.inkMuted : (tint ?? variantStyle.icon);
   const iconOnly = !label;
   const dimension = resolveSize(size, iconOnly);
   const glyphSize = iconSize ?? (iconOnly ? Control.iconButtonIcon : Control.buttonIcon);
@@ -96,7 +96,10 @@ export function AppButton({
         leftIcon
       )}
       {label ? (
-        <AppText variant="button" style={[variantStyle.label, tint && { color: tint }, labelStyle]}>
+        <AppText
+          variant="button"
+          style={[variantStyle.label, tint && { color: tint }, labelStyle, disabled && { color: colors.inkMuted }]}
+        >
           {label}
         </AppText>
       ) : null}

@@ -3,24 +3,18 @@ export const Screens = [
     key: 'Shelf',
     route: 'index',
     title: 'Shelf',
-    tabBarIcon: {
-      sf: { default: 'books.vertical', selected: 'books.vertical.fill' },
-    },
+    icon: 'book',
   },
   {
     key: 'Rhythm',
     route: 'rhythm',
     title: 'Rhythm',
-    tabBarIcon: {
-      sf: { default: 'flame', selected: 'flame.fill' },
-    },
+    icon: 'flame',
   },
   {
     key: 'Guardians',
     route: 'guardians',
     title: 'Guardians',
-    tabBarIcon: {
-      sf: { default: 'pawprint', selected: 'pawprint.fill' },
-    },
+    icon: 'paw',
   },
 ] as const;

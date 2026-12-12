@@ -6,17 +6,17 @@ import { GuardiansMetrics } from '../guardians.helper';
 
 export const styles = StyleSheet.create({
   page: {
-    gap: Space.xl,
-    paddingTop: Space.sm,
-  },
-  denHeader: {
-    gap: Space.xs,
+    gap: Space.sm,
+    paddingTop: Space.xxs,
   },
   header: {
-    gap: Space.xs,
+    gap: Space.sm,
+  },
+  intro: {
+    fontWeight: '400',
+    lineHeight: GuardiansMetrics.introLeading,
   },
   hero: {
-    borderWidth: Borders.thin,
     borderRadius: Radius.xxl,
     padding: Space.xl,
   },
@@ -52,20 +52,26 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Space.xs,
-    paddingHorizontal: Space.sm,
+    gap: GuardiansMetrics.chipGap,
+    paddingHorizontal: GuardiansMetrics.chipPaddingX,
     paddingVertical: GuardiansMetrics.chipPaddingY,
     borderRadius: Radius.full,
   },
-  devotion: {
-    fontSize: GuardiansMetrics.devotionSize,
-    lineHeight: GuardiansMetrics.devotionLeading,
+  abilityText: {
+    lineHeight: GuardiansMetrics.abilityLeading,
   },
   card: {
     gap: Space.md,
-    borderWidth: Borders.thin,
-    borderRadius: Radius.xl,
-    padding: Space.lg,
+  },
+  shieldCard: {
+    paddingLeft: Space.xl,
+    paddingRight: Space.lg,
+  },
+  patrolCard: {
+    borderRadius: Radius.lg,
+  },
+  patrolCaption: {
+    fontWeight: '400',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -78,7 +84,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: Space.sm,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: Borders.thin,
     borderTopColor: 'transparent',
   },
   grid: {
@@ -90,14 +96,17 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
     flexBasis: '44%',
     alignItems: 'center',
-    gap: Space.xs,
+    minHeight: GuardiansMetrics.denCellHeight,
     borderWidth: Borders.thin,
     borderRadius: Radius.xl,
     paddingHorizontal: Space.md,
-    paddingVertical: Space.lg,
+    paddingTop: Space.md,
+    paddingBottom: Space.xs,
   },
   cellActive: {
     borderWidth: Borders.strong,
+    paddingTop: Space.md + Borders.thin - Borders.strong,
+    paddingBottom: Space.xs - Borders.thin - Borders.strong,
   },
   cellAvatar: {
     marginBottom: Space.xs,
@@ -118,7 +127,9 @@ export const styles = StyleSheet.create({
     paddingVertical: GuardiansMetrics.chipPaddingY,
     borderRadius: Radius.full,
   },
-  cellWatch: {},
+  cellWatch: {
+    marginTop: Space.xs,
+  },
   reminderRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',

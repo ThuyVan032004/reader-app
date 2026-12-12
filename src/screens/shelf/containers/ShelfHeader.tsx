@@ -1,7 +1,6 @@
 import { View } from 'react-native';
 import { AppAvatar, AppPressable, AppText } from '@/components';
-import { Space } from '@/constants';
-import { formatLongDate, greet } from '../shelf.helper';
+import { formatLongDate, greet, ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
 export type ShelfHeaderProps = {
@@ -18,11 +17,12 @@ export function ShelfHeader({ displayName, onOpenAccount }: ShelfHeaderProps) {
           {formatLongDate()}
         </AppText>
         <AppText variant="display" numberOfLines={2}>
-          {greet()}, {firstName}.
+          {greet()},{'\n'}
+          {firstName}.
         </AppText>
       </View>
       <AppPressable accessibilityLabel="Open account menu" onPress={onOpenAccount}>
-        <AppAvatar name={displayName} size={Space.xl + Space.lg} />
+        <AppAvatar name={displayName} size={ShelfMetrics.avatarSize} />
       </AppPressable>
     </View>
   );

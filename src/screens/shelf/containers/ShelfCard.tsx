@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { AppCard, AppPressable, AppProgressBar, AppText } from '@/components';
+import { AppBadge, AppPressable, AppProgressBar, AppText } from '@/components';
 import { Space } from '@/constants';
 import { useTheme } from '@/hooks';
 import type { Book } from '../types';
@@ -24,7 +24,7 @@ export function ShelfCard({ book, onPress }: ShelfCardProps) {
       onPress={onPress}
       pressedStyle={styles.cardPressed}
     >
-      <AppCard style={styles.card}>
+      <View style={styles.card}>
         <BookCover book={book} />
 
         <View style={styles.meta}>
@@ -34,13 +34,21 @@ export function ShelfCard({ book, onPress }: ShelfCardProps) {
           <AppText variant="caption" color="inkMuted" numberOfLines={1}>
             {book.author}
           </AppText>
-          {book.pages !== undefined ? (
-            <View style={styles.formatRow}>
+          <View style={styles.formatRow}>
+            <AppBadge
+              variant="tag"
+              label={book.format.toUpperCase()}
+              backgroundColor={colors.surfaceSunken}
+              textColor={colors.inkMuted}
+              style={styles.formatTag}
+              labelStyle={styles.formatLabel}
+            />
+            {book.pages !== undefined ? (
               <AppText variant="caption" color="inkMuted">
                 {book.pages} pp
               </AppText>
-            </View>
-          ) : null}
+            ) : null}
+          </View>
 
           {!finished ? (
             <View style={styles.progressRow}>
@@ -61,7 +69,7 @@ export function ShelfCard({ book, onPress }: ShelfCardProps) {
             </AppText>
           )}
         </View>
-      </AppCard>
+      </View>
     </AppPressable>
   );
 }

@@ -18,6 +18,7 @@ export const Icons = {
   back: { ios: 'chevron.left', android: 'arrow_back' },
   forward: { ios: 'chevron.right', android: 'chevron_right' },
   down: { ios: 'chevron.down', android: 'keyboard_arrow_down' },
+  up: { ios: 'chevron.up', android: 'keyboard_arrow_up' },
   check: { ios: 'checkmark', android: 'check' },
   checkCircle: { ios: 'checkmark.circle.fill', android: 'check_circle' },
   circle: { ios: 'circle', android: 'radio_button_unchecked' },

@@ -1,9 +1,10 @@
 import { View } from 'react-native';
 
 import { AppBadge, AppIcon, AppPressable, AppText } from '@/components';
-import { Space } from '@/constants';
+import { Control } from '@/constants';
 import { useTheme } from '@/hooks';
 import type { IconName } from '@/types';
+import { ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
 export type ImportOptionItemProps = {
@@ -31,18 +32,18 @@ export function ImportOptionItem({ icon, title, body, onPress, disabled = false,
       ]}
     >
       <View style={[styles.importOptionIcon, { backgroundColor: colors.surface }]}>
-        <AppIcon name={icon} size={Space.lg + Space.sm} color={colors.accent} />
+        <AppIcon name={icon} size={ShelfMetrics.importIcon} color={colors.accent} />
       </View>
-      <View style={styles.flex}>
+      <View style={styles.importCopy}>
         <AppText variant="bodyStrong">{title}</AppText>
-        <AppText variant="caption" color="inkMuted">
+        <AppText variant="caption" color="inkMuted" style={styles.importBody}>
           {body}
         </AppText>
       </View>
       {badge ? (
         <AppBadge variant="tag" label={badge} />
       ) : (
-        <AppIcon name="forward" size={Space.sm + Space.xs + Space.xs} color={colors.inkMuted} />
+        <AppIcon name="forward" size={Control.buttonIcon} color={colors.inkMuted} />
       )}
     </AppPressable>
   );

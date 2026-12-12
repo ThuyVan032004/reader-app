@@ -1,8 +1,7 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { AppIcon, AppModal, AppText } from '@/components';
+import { AppBottomSheet, AppIcon, AppText } from '@/components';
 import { Space } from '@/constants';
 import { useTheme } from '@/hooks';
 import { importOptions, mockBooks } from './mocks';
@@ -46,27 +45,27 @@ export function ShelfScreen() {
         <EmptyShelf query={query.trim()} onClearOrAdd={query.trim() ? () => setQuery('') : () => setImportOpen(true)} />
       )}
 
-      <AppModal visible={importOpen} onClose={() => setImportOpen(false)} title="Add a book" closeText="Close">
-        <ImportOptionList options={importOptions} />
+      <AppBottomSheet
+        visible={importOpen}
+        onClose={() => setImportOpen(false)}
+        title="Add a book"
+        subtitle="Bring a PDF or EPUB onto your shelf."
+      >
+        <View style={styles.importList}>
+          <ImportOptionList options={importOptions} />
+        </View>
         <View style={[styles.sheetNote, { backgroundColor: colors.surfaceSunken }]}>
-          <AppIcon name="timer" size={Space.sm + Space.xs} color={colors.inkMuted} />
-          <AppText variant="caption" color="inkMuted" style={styles.flex}>
-            Dev UI mode: import is disabled while logic is removed.
+          <AppIcon name="timer" size={Space.lg} color={colors.inkMuted} />
+          <AppText variant="caption" color="inkMuted" style={styles.sheetNoteText}>
+            Files land on your shelf with their name and size. Pages open as a demo excerpt until the PDF/EPUB renderer
+            is wired in.
           </AppText>
         </View>
-      </AppModal>
+      </AppBottomSheet>
 
-      <AppModal visible={accountOpen} onClose={() => setAccountOpen(false)} title="Your account" closeText="Close">
-        <AccountPanel
-          displayName="Reader"
-          readingSince="today"
-          onGoals={() => {
-            setAccountOpen(false);
-            router.push('/rhythm');
-          }}
-          onSignOut={() => setAccountOpen(false)}
-        />
-      </AppModal>
+      <AppBottomSheet visible={accountOpen} onClose={() => setAccountOpen(false)} title="Your account">
+        <AccountPanel displayName="Reader" readingSince="today" onSignOut={() => setAccountOpen(false)} />
+      </AppBottomSheet>
     </View>
   );
 }

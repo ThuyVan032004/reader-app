@@ -1,15 +1,20 @@
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { View } from 'react-native';
+import * as yup from 'yup';
 
-import { AppButton, AppIcon, AppPressable, AppText, AppTextInput } from '@/components';
+import { AppButton, AppForm, AppIcon, AppPressable, AppText, AppTextInput } from '@/components';
 import type { ReadingPalette } from '@/constants';
 import { HIGHLIGHT_OPTIONS, highlightInk, Space, textStyles } from '@/constants';
 import { useTheme } from '@/hooks';
 import type { HighlightColor } from '@/types';
 
 import type { ReaderBook, ReaderHighlight, ReaderNote, TextSelection } from '../types';
-import { createId, noteMatchesTextSelection, standaloneNoteAnchor } from '../reader.helper';
+import { createId, noteFormDefaults, noteMatchesTextSelection, standaloneNoteAnchor } from '../reader.helper';
 import { styles } from './styles';
+
+const noteSchema = yup.object({
+  content: yup.string().trim().required('Write a note first.'),
+});
 
 export type SelectionPanelProps = {
   book: Pick<ReaderBook, 'id' | 'format'>;
@@ -39,7 +44,6 @@ export function SelectionPanel({
   onClose,
 }: SelectionPanelProps) {
   const colors = useTheme();
-  const [noteDraft, setNoteDraft] = useState('');
   const [editingNote, setEditingNote] = useState(false);
 
   if (!textSelection) return null;
@@ -74,8 +78,8 @@ export function SelectionPanel({
     onClose();
   }
 
-  function saveNote() {
-    const text = noteDraft.trim();
+  function saveNote({ content }: Pick<ReaderNote, 'content'>) {
+    const text = content.trim();
     if (!textSelection || !text) return;
     if (selectedNote) {
       onNotesChange((items) => items.map((item) => (item.id === selectedNote.id ? { ...item, content: text } : item)));
@@ -91,7 +95,6 @@ export function SelectionPanel({
   function removeNote(id: string) {
     onRemoveNote(id);
     setEditingNote(false);
-    setNoteDraft('');
   }
 
   return (
@@ -161,10 +164,7 @@ export function SelectionPanel({
               tint={colors.accent}
               labelStyle={textStyles.caption}
               hitSlop={Space.sm}
-              onPress={() => {
-                setNoteDraft(selectedNote.content);
-                setEditingNote(true);
-              }}
+              onPress={() => setEditingNote(true)}
               style={styles.noteEdit}
             />
           ) : null}
@@ -190,24 +190,26 @@ export function SelectionPanel({
             {!editingNote ? (
               <AppButton label="Add a note" variant="secondary" iconLeft="notes" onPress={() => setEditingNote(true)} />
             ) : (
-              <>
-                <AppTextInput
-                  value={noteDraft}
-                  onChangeText={setNoteDraft}
-                  placeholder="What stood out?"
-                  multiline
-                  autoFocus
-                  accessibilityLabel="Note content"
-                  fieldStyle={styles.noteField}
-                  style={styles.noteInput}
-                />
-                <AppButton
-                  label={selectedNote ? 'Save changes' : 'Save note'}
-                  iconLeft="check"
-                  onPress={saveNote}
-                  disabled={!noteDraft.trim()}
-                />
-              </>
+              <AppForm<Pick<ReaderNote, 'content'>>
+                schema={noteSchema}
+                defaultValues={noteFormDefaults(selectedNote)}
+                onSubmit={saveNote}
+              >
+                {(submit) => (
+                  <>
+                    <AppTextInput
+                      name="content"
+                      placeholder="What stood out?"
+                      multiline
+                      autoFocus
+                      accessibilityLabel="Note content"
+                      fieldStyle={styles.noteField}
+                      style={styles.noteInput}
+                    />
+                    <AppButton label={selectedNote ? 'Save changes' : 'Save note'} iconLeft="check" onPress={submit} />
+                  </>
+                )}
+              </AppForm>
             )}
           </>
         ) : null}

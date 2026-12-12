@@ -2,12 +2,13 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
-import { StyleSheet, useColorScheme } from 'react-native';
+import { Appearance, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as SplashScreen from 'expo-splash-screen';
 import { AppLayout } from '@/components';
 import { Palette } from '@/constants';
-import { bootstrapSessionAtom, userAtom } from '@/store';
+import { useColorScheme } from '@/hooks';
+import { bootstrapSessionAtom, themePreferenceAtom, userAtom } from '@/store';
 
 const lightNavigationTheme = {
   ...DefaultTheme,
@@ -37,10 +38,15 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const scheme = useColorScheme();
+  const preference = useAtomValue(themePreferenceAtom);
   const user = useAtomValue(userAtom);
   const bootstrapSession = useSetAtom(bootstrapSessionAtom);
   const [ready, setReady] = useState(false);
   const dark = scheme === 'dark';
+
+  useEffect(() => {
+    Appearance.setColorScheme(preference === 'system' ? 'auto' : preference);
+  }, [preference]);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,7 +67,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <ThemeProvider value={dark ? darkNavigationTheme : lightNavigationTheme}>
-        <StatusBar style="auto" />
+        <StatusBar style={dark ? 'light' : 'dark'} />
         <Stack
           screenOptions={{
             headerShown: false,

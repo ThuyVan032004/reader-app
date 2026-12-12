@@ -1,6 +1,6 @@
 import { Control, Radius, Space } from '@/constants';
 import { useTheme } from '@/hooks';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { AppText } from '../texts';
 
 export type AppBadgeVariant = 'count' | 'tag';
@@ -13,6 +13,7 @@ export type AppBadgeProps = {
   backgroundColor?: string;
   textColor?: string;
   style?: StyleProp<ViewStyle>;
+  labelStyle?: StyleProp<TextStyle>;
 };
 
 function formatCount(count = 0, max: number) {
@@ -28,6 +29,7 @@ export function AppBadge({
   backgroundColor,
   textColor,
   style,
+  labelStyle,
 }: AppBadgeProps) {
   const colors = useTheme();
   const isCount = variant === 'count';
@@ -49,7 +51,7 @@ export function AppBadge({
       <AppText
         variant={isCount ? 'badge' : 'caption'}
         color={isCount ? 'accentInk' : 'accent'}
-        style={textColor ? { color: textColor } : undefined}
+        style={[textColor ? { color: textColor } : undefined, labelStyle]}
       >
         {text}
       </AppText>

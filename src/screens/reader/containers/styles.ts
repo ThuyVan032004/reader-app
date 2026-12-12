@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { Borders, Fonts, Opacity, Radius, ReaderControl, ReaderLayout, ReaderType, Space } from '@/constants';
+import { Borders, Fonts, Opacity, Radius, ReaderControl, ReaderLayout, ReaderType, Shadows, Space } from '@/constants';
 
 /** Styles for the reader screen and its sheets. Shared, so the parts stay in sync. */
 export const styles = StyleSheet.create({
@@ -29,12 +29,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     gap: Space.md,
-    paddingHorizontal: Space.xxl,
+    paddingHorizontal: Space.md,
     marginTop: Space.md,
   },
   chapterLabel: ReaderType.chapterLabel,
   headerRail: {
-    marginHorizontal: Space.xxl,
+    marginHorizontal: Space.md,
     marginTop: Space.xs,
   },
   scroll: {
@@ -46,6 +46,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: Space.sm,
     paddingHorizontal: Space.xxl,
+  },
+  contentsPanel: {
+    gap: Space.md,
   },
   contentsChapter: {
     flexDirection: 'row',
@@ -97,6 +100,7 @@ export const styles = StyleSheet.create({
     maxWidth: ReaderLayout.toolbarMaxWidth,
     width: '100%',
     alignSelf: 'center',
+    ...Shadows.floating,
   },
   tool: {
     flex: 1,

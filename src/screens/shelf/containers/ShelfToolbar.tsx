@@ -1,7 +1,8 @@
 import { View } from 'react-native';
 
 import { AppButton, AppSearch, AppText } from '@/components';
-import { formatCountLabel } from '../shelf.helper';
+import { useTheme } from '@/hooks';
+import { formatCountLabel, ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
 export type ShelfToolbarProps = {
@@ -12,16 +13,25 @@ export type ShelfToolbarProps = {
 };
 
 export function ShelfToolbar({ bookCount, query, onQueryChange, onAdd }: ShelfToolbarProps) {
+  const colors = useTheme();
   return (
     <View style={styles.shelfToolbar}>
       <View style={styles.sectionRow}>
-        <AppText variant="title">Your shelf</AppText>
-        <AppText variant="caption" color="inkMuted">
-          {formatCountLabel(bookCount, 'book')}
-        </AppText>
-      </View>
-      <View style={styles.actionRow}>
-        <AppButton label="Add book" iconRight="add" onPress={onAdd} />
+        <View>
+          <AppText variant="headline">Your shelf</AppText>
+          <AppText variant="caption" color="inkMuted">
+            {formatCountLabel(bookCount, 'book')}
+          </AppText>
+        </View>
+        <AppButton
+          label="+ Add book"
+          accessibilityLabel="Add book"
+          variant="accent"
+          size={ShelfMetrics.addButtonHeight}
+          style={[styles.addButton, { borderColor: colors.accentSoft }]}
+          labelStyle={styles.addLabel}
+          onPress={onAdd}
+        />
       </View>
       <AppSearch
         value={query}

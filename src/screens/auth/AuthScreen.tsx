@@ -1,12 +1,11 @@
-import { yupResolver } from '@hookform/resolvers/yup';
 import { useSetAtom } from 'jotai';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as yup from 'yup';
 
-import { AppButton, AppCard, AppIcon, AppSegmentedControl, AppText, AppTextInput } from '@/components';
-import { Radius, Space } from '@/constants';
+import { AppButton, AppCard, AppForm, AppIcon, AppSegmentedControl, AppText, AppTextInput } from '@/components';
+import { Layout, Radius, Space } from '@/constants';
 import { useTheme } from '@/hooks';
 import { signInAtom } from '@/store';
 import type { Mode } from '@/types';
@@ -16,45 +15,49 @@ type AuthFields = {
   password: string;
 };
 
+const authSchema = yup.object({
+  username: yup.string().trim().required('Username is required.').min(5, 'Username needs at least 5 characters.'),
+  password: yup.string().required('Password is required.').min(8, 'Password needs at least 8 characters.'),
+});
+
+const authDefaultValues: AuthFields = {
+  username: '',
+  password: '',
+};
+
 export function AuthScreen() {
   const colors = useTheme();
+  const insets = useSafeAreaInsets();
   const [mode, setMode] = useState<Mode>('login');
-  const schema = yup.object({
-    username: yup.string().trim().min(5, 'Username needs at least 5 characters.').required('Username is required.'),
-    password: yup.string().min(8, 'Password needs at least 8 characters.').required('Password is required.'),
-  });
-
-  const defaultValues: AuthFields = {
-    username: '',
-    password: '',
-  };
-  const { register, getValues, formState } = useForm<AuthFields>({
-    defaultValues,
-    resolver: yupResolver(schema),
-  });
   const signIn = useSetAtom(signInAtom);
 
-  const onSubmit = () => {
-    void signIn({ ...getValues(), mode });
+  const submitAuth = (values: AuthFields) => {
+    void signIn({ ...values, mode });
   };
 
   return (
     <View style={styles.content}>
-      <View style={[styles.blob, styles.blobTop, { backgroundColor: colors.accent }]} />
-      <View style={[styles.blob, styles.blobBottom, { backgroundColor: colors.sage }]} />
+      <View
+        style={[
+          styles.blob,
+          styles.blobTop,
+          { top: AuthMetrics.blobTopY - insets.top - Space.md, backgroundColor: colors.accentSoft },
+        ]}
+      />
+      <View style={[styles.blob, styles.blobBottom, { backgroundColor: colors.sageSoft }]} />
 
       <View style={styles.brand}>
         <View style={[styles.mark, { backgroundColor: colors.accent }]}>
-          <AppIcon name="book" color={colors.accentInk} />
+          <AppIcon name="book" size={AuthMetrics.markIconSize} color={colors.accentInk} />
         </View>
-        <AppText variant="title" color="ink">
+        <AppText variant="title" color="ink" style={styles.brandTitle}>
           Margin
         </AppText>
       </View>
 
       <View style={styles.hero}>
         <AppText variant="display" color="ink">
-          {mode === 'login' ? 'Welcome back.' : 'A shelf of your own.'}
+          {mode === 'login' ? 'Welcome\nback.' : 'A shelf of your own.'}
         </AppText>
         <AppText variant="body" color="inkSoft">
           {mode === 'login'
@@ -64,90 +67,104 @@ export function AuthScreen() {
       </View>
 
       <AppCard style={styles.card}>
-        <AppSegmentedControl
-          accessibilityLabel="Log in or sign up"
-          values={['Log in', 'Sign up']}
-          selectedIndex={mode === 'login' ? 0 : 1}
-          onChange={(index) => setMode(index === 0 ? 'login' : 'register')}
-        />
+        <AppForm<AuthFields> schema={authSchema} defaultValues={authDefaultValues} onSubmit={submitAuth}>
+          {(submit) => (
+            <>
+              <AppSegmentedControl
+                accessibilityLabel="Log in or sign up"
+                values={['Log in', 'Sign up']}
+                selectedIndex={mode === 'login' ? 0 : 1}
+                onChange={(index) => setMode(index === 0 ? 'login' : 'register')}
+              />
 
-        <AppTextInput
-          label="Username"
-          icon="person"
-          placeholder="username"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="username"
-          textContentType="username"
-          {...register('username')}
-          error={formState.errors.username?.message}
-        />
-        <AppTextInput
-          label="Password"
-          icon="lock"
-          placeholder="at least 8 characters"
-          secureTextEntry
-          autoCapitalize="none"
-          autoComplete="current-password"
-          textContentType="password"
-          returnKeyType="go"
-          {...register('password')}
-          error={formState.errors.password?.message}
-        />
+              <AppTextInput
+                name="username"
+                label="Username"
+                icon="person"
+                placeholder="username"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="username"
+                textContentType="username"
+              />
+              <AppTextInput
+                name="password"
+                label="Password"
+                icon="lock"
+                placeholder="at least 8 characters"
+                secureTextEntry
+                autoCapitalize="none"
+                autoComplete="current-password"
+                textContentType="password"
+                returnKeyType="go"
+              />
 
-        <AppButton
-          label={mode === 'login' ? 'Log in' : 'Create account'}
-          iconRight="forward"
-          style={styles.submit}
-          onPress={onSubmit}
-        />
+              <AppButton onPress={submit} label={mode === 'login' ? 'Log in' : 'Create account'} iconRight="forward" />
+            </>
+          )}
+        </AppForm>
       </AppCard>
     </View>
   );
 }
 
 const AuthMetrics = {
-  blobOpacity: 0.14,
+  blobOpacity: 0.55,
+  blobTopSize: 280,
+  blobTopRight: -100,
+  blobTopY: -150,
+  blobBottomSize: 340,
+  blobBottomLeft: -190,
+  blobBottom: -126,
+  markSize: 44,
+  markIconSize: 22,
+  brandTracking: -0.4,
 } as const;
 
 const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    gap: Space.xxl,
+    gap: Space.huge,
   },
   blob: {
     position: 'absolute',
-    width: Space.giant * 4,
-    height: Space.giant * 4,
-    borderRadius: Radius.full,
     opacity: AuthMetrics.blobOpacity,
   },
-  blobTop: { top: -Space.giant, right: -Space.giant },
-  blobBottom: { bottom: -Space.giant, left: -Space.giant },
+  blobTop: {
+    right: AuthMetrics.blobTopRight - Layout.gutter,
+    width: AuthMetrics.blobTopSize,
+    height: AuthMetrics.blobTopSize,
+    borderRadius: AuthMetrics.blobTopSize / 2,
+  },
+  blobBottom: {
+    bottom: AuthMetrics.blobBottom,
+    left: AuthMetrics.blobBottomLeft - Layout.gutter,
+    width: AuthMetrics.blobBottomSize,
+    height: AuthMetrics.blobBottomSize,
+    borderRadius: AuthMetrics.blobBottomSize / 2,
+  },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Space.md,
+    gap: Space.lg,
+  },
+  brandTitle: {
+    letterSpacing: AuthMetrics.brandTracking,
   },
   mark: {
-    width: Space.huge,
-    height: Space.huge,
+    width: AuthMetrics.markSize,
+    height: AuthMetrics.markSize,
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   hero: {
-    gap: Space.md,
-  },
-  card: {
     gap: Space.lg,
   },
-  submit: {
-    minHeight: Space.giant,
-    borderRadius: Radius.full,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+  card: {
+    borderRadius: Radius.xxl,
+    padding: Space.xl,
+    gap: Space.xl,
   },
 });

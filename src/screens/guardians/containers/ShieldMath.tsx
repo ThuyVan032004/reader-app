@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { AppText } from '@/components';
+import { AppCard, AppText } from '@/components';
 import { useTheme } from '@/hooks';
 
 import { GuardiansMetrics } from '../guardians.helper';
@@ -18,7 +18,7 @@ export function ShieldMath({ remaining, max, baseMax, usedThisCycle }: ShieldMat
   const colors = useTheme();
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    <AppCard style={[styles.card, styles.shieldCard]}>
       <View style={styles.cardHeader}>
         <AppText variant="headline">Shield math</AppText>
         <AppText
@@ -45,6 +45,6 @@ export function ShieldMath({ remaining, max, baseMax, usedThisCycle }: ShieldMat
       <AppText variant="caption" color="inkMuted" style={{ fontWeight: '400' }}>
         Tokens cover missed days; guardian abilities add coverage of their own without spending any.
       </AppText>
-    </View>
+    </AppCard>
   );
 }

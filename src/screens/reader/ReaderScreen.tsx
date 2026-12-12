@@ -2,8 +2,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 
-import { AppModal } from '@/components';
+import { AppBottomSheet } from '@/components';
 import { ReaderPalettes, ReaderReading } from '@/constants';
+import { useColorScheme } from '@/hooks';
 import type { ReaderTheme } from '@/types';
 
 import {
@@ -20,6 +21,7 @@ import {
 import type { ReaderContentHandle } from './containers';
 import { getCapabilities } from './engine';
 import { findReaderBook, mockBookmarks, mockHighlights, mockNotes } from './mocks';
+import { pluralize } from './reader.helper';
 import type {
   ReaderBookmark,
   ReaderHighlight,
@@ -33,7 +35,8 @@ import type {
 
 export function ReaderScreen({ bookId }: { bookId: string }) {
   const content = useRef<ReaderContentHandle>(null);
-  const [readerTheme, setReaderTheme] = useState<ReaderTheme>('paper');
+  const scheme = useColorScheme();
+  const [readerTheme, setReaderTheme] = useState<ReaderTheme>(scheme === 'dark' ? 'night' : 'paper');
   const [fontSize, setFontSize] = useState<number>(ReaderReading.fontSizeDefault);
   const [lineSpacing, setLineSpacing] = useState<number>(ReaderReading.lineSpacingDefault);
   const [sheet, setSheet] = useState<SheetName>(null);
@@ -115,21 +118,21 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
       />
 
       {toc.length > 0 ? (
-        <AppModal visible={sheet === 'contents'} onClose={closeSheet} title="Contents" closeText="Close">
-          <ContentsPanel
-            bookTitle={book.title}
-            toc={toc}
-            position={location?.position ?? book.progress}
-            onSelect={jumpTo}
-          />
-        </AppModal>
+        <AppBottomSheet
+          visible={sheet === 'contents'}
+          onClose={closeSheet}
+          title="Contents"
+          subtitle={`${book.title} · ${pluralize(toc.length, 'chapter')}`}
+        >
+          <ContentsPanel toc={toc} position={location?.position ?? book.progress} onSelect={jumpTo} />
+        </AppBottomSheet>
       ) : null}
 
-      <AppModal visible={sheet === 'bookmarks'} onClose={closeSheet} title="Bookmarks" closeText="Close">
+      <AppBottomSheet visible={sheet === 'bookmarks'} onClose={closeSheet} title="Bookmarks">
         <BookmarksPanel bookmarks={bookmarks} onJump={jumpTo} onBookmarksChange={setBookmarks} />
-      </AppModal>
+      </AppBottomSheet>
 
-      <AppModal visible={sheet === 'notes'} onClose={closeSheet} title="Highlights & notes" closeText="Close">
+      <AppBottomSheet visible={sheet === 'notes'} onClose={closeSheet} title="Highlights & notes">
         <AnnotationsPanel
           highlights={highlights}
           notes={notes}
@@ -139,9 +142,9 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
           onDeleteHighlight={removeHighlight}
           onDeleteNote={removeNote}
         />
-      </AppModal>
+      </AppBottomSheet>
 
-      <AppModal visible={sheet === 'appearance'} onClose={closeSheet} title="Reading comfort" closeText="Close">
+      <AppBottomSheet visible={sheet === 'appearance'} onClose={closeSheet} title="Reading comfort">
         <AppearancePanel
           themeName={readerTheme}
           reflow={capabilities.reflow}
@@ -152,9 +155,9 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
           onFontSizeChange={setFontSize}
           onLineSpacingChange={setLineSpacing}
         />
-      </AppModal>
+      </AppBottomSheet>
 
-      <AppModal visible={sheet === 'selection'} onClose={closeSheet} title="This passage" closeText="Close">
+      <AppBottomSheet visible={sheet === 'selection'} onClose={closeSheet} title="This passage">
         <SelectionPanel
           book={book}
           textSelection={textSelection}
@@ -168,7 +171,7 @@ export function ReaderScreen({ bookId }: { bookId: string }) {
           onRemoveNote={removeNote}
           onClose={closeSheet}
         />
-      </AppModal>
+      </AppBottomSheet>
     </View>
   );
 }

@@ -130,6 +130,17 @@ export const PillType = {
   fontSize: 11,
 } as const;
 
+export const TabType = {
+  fontSize: 10.5,
+  lineHeight: 14,
+  letterSpacing: 0.1,
+} as const;
+
+export const ScrollSelectType = {
+  side: { fontSize: 13, lineHeight: 16 },
+  current: { fontSize: 17, lineHeight: 22 },
+} as const;
+
 export const Space = {
   xxs: 2,
   xs: 4,
@@ -170,6 +181,15 @@ export const Control = {
   chip: 38,
   search: 48,
   field: 54,
+  segmented: 46,
+  tabBar: 68,
+  tabItemWidth: 80,
+  tabItemHeight: 50,
+  tabIcon: 22,
+  sheetHandleWidth: 40,
+  sheetHandleHeight: 4,
+  scrollSelect: 68,
+  scrollSelectIcon: 16,
 } as const;
 
 export const Opacity = {
@@ -178,6 +198,7 @@ export const Opacity = {
   disabled: 0.55,
   muted: 0.75,
   pressedChip: 0.78,
+  faint: 0.4,
 } as const;
 
 export const Shadows = {

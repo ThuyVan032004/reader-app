@@ -1,18 +1,20 @@
 import { AppColors } from '@/types';
 
+import { Borders } from '../theme';
+
 export type InputState = 'idle' | 'focused' | 'error';
 
 export const inputStyles = (colors: AppColors) => ({
   idle: {
     borderColor: colors.border,
-    borderWidth: 1,
+    borderWidth: Borders.thin,
   },
   focused: {
     borderColor: colors.accent,
-    borderWidth: 1.5,
+    borderWidth: Borders.strong,
   },
   error: {
     borderColor: colors.danger,
-    borderWidth: 1.5,
+    borderWidth: Borders.thin,
   },
 });

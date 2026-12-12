@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Layout, Space } from '@/constants';
@@ -17,12 +25,17 @@ export function AppLayout({ children, scroll = true, contentContainerStyle, styl
   const colors = useTheme();
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.canvas }, style]}>
+    <KeyboardAvoidingView
+      behavior={scroll ? 'padding' : 'position'}
+      style={[styles.root, { backgroundColor: colors.canvas }, style]}
+      contentContainerStyle={styles.flex}
+    >
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         {scroll ? (
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentInsetAdjustmentBehavior="automatic"
+            keyboardShouldPersistTaps="handled"
             {...scrollProps}
             style={styles.scroll}
             contentContainerStyle={[styles.content, { paddingBottom: Layout.tabBarClearance }, contentContainerStyle]}
@@ -33,7 +46,7 @@ export function AppLayout({ children, scroll = true, contentContainerStyle, styl
           <View style={[styles.content, styles.flex, contentContainerStyle]}>{children}</View>
         )}
       </SafeAreaView>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

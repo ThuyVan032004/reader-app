@@ -5,7 +5,7 @@ import { RhythmControl } from '@/constants';
 
 import { useTheme } from '@/hooks';
 import { buildMockMonth } from '../mocks';
-import { dayLabel, formatWeekday, visualFor } from '../rhythm.helper';
+import { dayLabel, formatWeekday, RhythmMetrics, visualFor } from '../rhythm.helper';
 import type { StreakDayStatus } from '../types';
 import { styles } from './styles';
 
@@ -38,6 +38,7 @@ export function StreakCalendar() {
           accessibilityLabel="Previous month"
           onPress={onPreviousMonth}
           size={RhythmControl.monthButton}
+          iconSize={RhythmMetrics.monthIcon}
         />
         <AppText variant="smallStrong" style={styles.monthLabel} numberOfLines={1}>
           {monthLabel}
@@ -49,6 +50,7 @@ export function StreakCalendar() {
           disabled={!canGoForward}
           onPress={onNextMonth}
           size={RhythmControl.monthButton}
+          iconSize={RhythmMetrics.monthIcon}
         />
       </View>
 
@@ -88,7 +90,9 @@ export function StreakCalendar() {
                     <AppText variant="caption" style={[styles.dayNumber, { color: visual.color }]}>
                       {day.date.getDate()}
                     </AppText>
-                    {visual.icon ? <AppIcon name={visual.icon} size={9} color={visual.color} /> : null}
+                    {visual.icon ? (
+                      <AppIcon name={visual.icon} size={RhythmMetrics.dayGlyph} color={visual.color} />
+                    ) : null}
                   </View>
                 );
               })}
@@ -112,9 +116,9 @@ export function StreakCalendar() {
                   },
                 ]}
               >
-                {visual.icon ? <AppIcon name={visual.icon} size={9} color={visual.color} /> : null}
+                {visual.icon ? <AppIcon name={visual.icon} size={RhythmMetrics.dayGlyph} color={visual.color} /> : null}
               </View>
-              <AppText variant="caption" color="inkMuted">
+              <AppText variant="caption" color="inkMuted" style={styles.legendLabel}>
                 {item.label}
               </AppText>
             </View>

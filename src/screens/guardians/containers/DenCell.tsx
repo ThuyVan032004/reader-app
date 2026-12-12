@@ -45,7 +45,7 @@ export function DenCell({ guardian, isActive, bestStreak }: DenCellProps) {
         {status.unlocked ? guardian.species : `${guardian.unlockAt}-day streak`}
       </AppText>
       {isActive ? (
-        <AppText variant="caption" style={{ color: colors.amber, fontWeight: '400' }}>
+        <AppText variant="caption" style={[styles.cellWatch, { color: colors.amber, fontWeight: '400' }]}>
           On watch
         </AppText>
       ) : null}

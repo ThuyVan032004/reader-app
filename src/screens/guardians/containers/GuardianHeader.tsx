@@ -16,7 +16,7 @@ export function GuardianHeader({ remaining, max }: GuardianHeaderProps) {
         The guardian den
       </AppText>
       <AppText variant="display">Ten companions,{'\n'}one streak.</AppText>
-      <AppText variant="caption" color="inkMuted" style={{ fontWeight: '400' }}>
+      <AppText variant="caption" color="inkMuted" style={styles.intro}>
         Guardians join as your best streak grows — unlocks never revert. One keeps watch beside your {remaining}/{max}{' '}
         protection.
       </AppText>

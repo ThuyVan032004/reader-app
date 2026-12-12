@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { AppIcon, AppPressable, AppText } from '@/components';
+import { AppCard, AppIcon, AppPressable, AppText } from '@/components';
 import { PillType } from '@/constants';
 import { useTheme } from '@/hooks';
 
@@ -16,7 +16,7 @@ export function GuardianHero({ guardian }: GuardianHeroProps) {
   const colors = useTheme();
 
   return (
-    <View style={[styles.hero, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    <AppCard style={styles.hero}>
       <AppPressable accessibilityLabel={`${guardian.name}, on watch`} style={styles.heroInner}>
         <GuardianAvatar id={guardian.id} size={120} style={styles.heroAvatar} />
         <View style={styles.heroCopy}>
@@ -30,14 +30,11 @@ export function GuardianHero({ guardian }: GuardianHeroProps) {
               {guardian.ability}
             </AppText>
           </View>
-          <AppText variant="small" color="inkSoft">
+          <AppText variant="small" color="inkSoft" style={styles.abilityText}>
             {guardian.abilityText}
-          </AppText>
-          <AppText variant="quote" style={styles.devotion}>
-            “{guardian.devotion}”
           </AppText>
         </View>
       </AppPressable>
-    </View>
+    </AppCard>
   );
 }

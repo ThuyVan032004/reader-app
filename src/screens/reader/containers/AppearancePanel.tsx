@@ -149,7 +149,8 @@ export function AppearancePanel({
       </View>
 
       <AppText variant="caption" color="inkMuted">
-        Reading themes are independent from the app’s light and dark mode, so the page can stay warm even at night.
+        The page opens on Night in dark mode and Paper in light mode. A theme you pick here stays until you close the
+        book.
       </AppText>
     </>
   );

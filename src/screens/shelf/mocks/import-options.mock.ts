@@ -5,7 +5,7 @@ export const importOptions: ImportOptionItemProps[] = [
     icon: 'folder',
     title: 'From this device',
     body: 'Files, Downloads, or cloud storage on your phone.',
-    disabled: true,
+    disabled: false,
     onPress: () => undefined,
   },
   {

@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
 
-import { Radius, Space } from '@/constants';
+import { Borders, PillType, Radius, Space } from '@/constants';
 
 import { RhythmMetrics } from '../rhythm.helper';
 
 export const styles = StyleSheet.create({
   page: {
-    gap: Space.md,
+    gap: Space.sm,
     paddingTop: Space.xxs,
   },
   header: {
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   },
   headerCopy: {
     flex: 1,
-    gap: Space.xs,
+    gap: Space.sm,
   },
   card: {
     borderRadius: Radius.xxl,
@@ -30,14 +30,18 @@ export const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
+  hero: {
+    gap: Space.sm,
+  },
   summaryTop: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: Space.md,
   },
   summaryCopy: {
     flex: 1,
     gap: Space.xxs,
+    paddingTop: Space.xs,
   },
   streakNumberRow: {
     flexDirection: 'row',
@@ -57,16 +61,29 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: Space.xs,
-    marginTop: Space.xxs,
   },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: RhythmMetrics.pillGap,
-    paddingHorizontal: Space.xs,
+    gap: Space.xs,
+    paddingHorizontal: RhythmMetrics.pillPaddingX,
     paddingVertical: Space.xxs,
     borderRadius: Radius.full,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: Borders.thin,
+  },
+  pillText: {
+    fontSize: PillType.fontSize,
+    fontWeight: '400',
+  },
+  sheetLabel: {
+    marginBottom: Space.xxs,
+  },
+  sheetLabelFirst: {
+    marginTop: Space.lg,
+  },
+  sheetNote: {
+    fontWeight: '400',
+    lineHeight: RhythmMetrics.noteLeading,
   },
   goalRow: {
     flexDirection: 'row',
@@ -80,7 +97,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Space.xs,
   },
   monthLabel: {
     minWidth: RhythmMetrics.monthLabelMinWidth,
@@ -101,7 +117,7 @@ export const styles = StyleSheet.create({
     lineHeight: RhythmMetrics.weekdayLeading,
   },
   grid: {
-    gap: Space.xs,
+    gap: RhythmMetrics.weekGap,
   },
   week: {
     flexDirection: 'row',
@@ -126,12 +142,16 @@ export const styles = StyleSheet.create({
   legend: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Space.sm,
+    columnGap: RhythmMetrics.legendGap,
+    rowGap: Space.sm,
   },
   legendItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: RhythmMetrics.legendItemGap,
+    gap: Space.xs,
+  },
+  legendLabel: {
+    fontWeight: '400',
   },
   legendSwatch: {
     width: RhythmMetrics.swatchSize,

@@ -1,26 +1,26 @@
 import { StyleSheet } from 'react-native';
 
-import { Borders, Fonts, Motion, Opacity, Radius, Space } from '@/constants';
+import { Borders, Fonts, Motion, Opacity, Radius, Space, textStyles } from '@/constants';
 
 import { CoverOverlay, ShelfMetrics } from '../shelf.helper';
 
 export const styles = StyleSheet.create({
   page: {
-    gap: Space.xl,
+    gap: Space.md,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: Space.md,
-    paddingTop: Space.sm,
+    marginBottom: Space.xl,
   },
   headerCopy: {
     flex: 1,
-    gap: Space.xs,
+    gap: Space.sm,
   },
   shelfToolbar: {
-    gap: Space.lg,
+    gap: Space.xl,
   },
   sectionRow: {
     flexDirection: 'row',
@@ -28,9 +28,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Space.md,
   },
-  actionRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+  addButton: {
+    paddingHorizontal: Space.lg,
+  },
+  addLabel: {
+    fontSize: textStyles.smallStrong.fontSize,
+    lineHeight: textStyles.smallStrong.lineHeight,
   },
   grid: {
     flexDirection: 'row',
@@ -39,14 +42,27 @@ export const styles = StyleSheet.create({
     rowGap: Space.xxl,
   },
   gridItem: {
-    width: '47.8%',
+    width: '46.86%',
+  },
+  importList: {
+    marginTop: Space.sm,
   },
   sheetNote: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Space.sm,
-    padding: Space.md,
+    minHeight: ShelfMetrics.noteHeight,
+    paddingTop: Space.xxl,
+    paddingLeft: Space.md,
+    paddingRight: Space.xl,
+    paddingBottom: Space.xl,
     borderRadius: Radius.md,
+    marginTop: -Space.xs,
+  },
+  sheetNoteText: {
+    flex: 1,
+    fontWeight: '400',
+    lineHeight: ShelfMetrics.noteLeading,
   },
   accountPanel: {
     gap: Space.md,
@@ -58,6 +74,17 @@ export const styles = StyleSheet.create({
     paddingBottom: Space.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
+  themeCard: {
+    borderRadius: Radius.lg,
+  },
+  themeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.md,
+  },
+  themeCaption: {
+    fontWeight: '400',
+  },
   importOptions: {
     gap: Space.md,
   },
@@ -68,6 +95,7 @@ export const styles = StyleSheet.create({
     padding: Space.md,
     borderRadius: Radius.lg,
     borderWidth: Borders.thin,
+    minHeight: ShelfMetrics.importRowMinHeight,
   },
   importOptionIcon: {
     width: Space.huge + Space.xs,
@@ -76,12 +104,19 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  importCopy: {
+    flex: 1,
+    alignSelf: 'flex-start',
+  },
+  importBody: {
+    marginTop: Space.xxs,
+    fontWeight: '400',
+  },
   flex: {
     flex: 1,
   },
   card: {
     flex: 1,
-    padding: Space.sm,
     gap: Space.sm,
   },
   cardPressed: {
@@ -100,12 +135,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Space.sm,
     marginTop: Space.xxs,
+    height: ShelfMetrics.formatTagHeight,
+  },
+  formatTag: {
+    height: ShelfMetrics.formatTagHeight,
+    paddingHorizontal: ShelfMetrics.formatTagPadding,
+    borderRadius: Radius.xs,
+    justifyContent: 'center',
+  },
+  formatLabel: {
+    ...textStyles.badge,
+    letterSpacing: ShelfMetrics.formatTagTracking,
   },
   progressRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Space.sm,
-    marginTop: Space.xxs,
   },
   progressFill: {
     flex: 1,
@@ -167,7 +212,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   },
   copy: {
-    paddingTop: Space.xxl,
+    paddingTop: Space.md,
     paddingLeft: Space.xs,
     paddingRight: Space.lg,
     zIndex: 2,
@@ -192,6 +237,13 @@ export const styles = StyleSheet.create({
   emptyCard: {
     alignItems: 'center',
     gap: Space.md,
+  },
+  emptyBody: {
+    textAlign: 'center',
+    fontWeight: '400',
+  },
+  emptyButton: {
+    paddingHorizontal: Space.huge,
   },
   emptyIcon: {
     width: Space.giant,

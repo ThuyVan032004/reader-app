@@ -34,6 +34,16 @@ export const ShelfMetrics = {
   coverAuthorSize: 9,
   coverAuthorLeading: 12,
   coverAuthorTracking: 0.3,
+  avatarSize: 44,
+  addButtonHeight: 36,
+  emptyIcon: 26,
+  importIcon: 22,
+  formatTagHeight: 15,
+  formatTagPadding: 6,
+  formatTagTracking: 0.7,
+  noteHeight: 96,
+  noteLeading: 17,
+  importRowMinHeight: 74,
 } as const;
 
 export function getBookStatus(progress: number): 'finished' | 'reading' | 'unread' {
@@ -56,9 +66,8 @@ export function openReader(bookId: string) {
 export function formatLongDate(date: Date = new Date()): string {
   return date.toLocaleDateString('en-US', {
     weekday: 'long',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
-    year: 'numeric',
   });
 }
 

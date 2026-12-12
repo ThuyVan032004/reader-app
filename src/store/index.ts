@@ -1,1 +1,2 @@
 export { bootstrapSessionAtom, signInAtom, signOutAtom, userAtom } from './auth';
+export { themePreferenceAtom, type ThemePreference } from './appearance';

@@ -1,5 +1,3 @@
-import { StyleSheet } from 'react-native';
-
 import { Borders } from '@/constants';
 import type { useTheme } from '@/hooks';
 import type { IconName } from '@/types';
@@ -65,7 +63,7 @@ export function visualFor(status: StreakDayStatus, colors: CalendarColors): DayV
       return {
         backgroundColor: 'transparent',
         borderColor: colors.border,
-        borderWidth: StyleSheet.hairlineWidth,
+        borderWidth: Borders.thin,
         color: colors.inkMuted,
       };
     case 'untracked':
@@ -93,8 +91,13 @@ export const RhythmMetrics = {
   streakNumberLeading: 48,
   streakUnitSize: 22,
   streakUnitLeading: 26,
-  pillGap: 3,
-  monthLabelMinWidth: 76,
+  pillPaddingX: 6,
+  monthLabelMinWidth: 64,
+  monthIcon: 14,
+  weekGap: 3,
+  dayGlyph: 8,
+  legendGap: 14,
+  noteLeading: 17,
   weekdaySize: 10,
   weekdayLeading: 12,
   dayCellHeight: 30,
@@ -102,7 +105,6 @@ export const RhythmMetrics = {
   dayNumberSize: 13,
   dayNumberLeading: 15,
   outsideDayOpacity: 0.32,
-  legendItemGap: 3,
   swatchSize: 15,
   swatchCornerRadius: 3,
   flameRingOpacity: 0.32,
