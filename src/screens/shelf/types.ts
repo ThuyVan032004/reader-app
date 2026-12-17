@@ -1,6 +1,6 @@
 export type BookFormat = 'epub' | 'pdf';
 
-export type Book = {
+export interface Book {
   id: string;
   title: string;
   author: string;
@@ -9,4 +9,4 @@ export type Book = {
   coverTheme?: string;
   coverPath?: string;
   progress: number;
-};
+}

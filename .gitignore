@@ -50,6 +50,7 @@ CLAUDE.md
 
 # documentation
 docs/
+figma/
 # Telegram progress reports (local secrets and state)
 .claude/hooks/telegram.env
 .claude/hooks/.report-state.json

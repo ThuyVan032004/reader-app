@@ -1,2 +1,2 @@
-export { signInAtom } from './sign-in';
+export { signInAtom } from './signIn';
 export { bootstrapSessionAtom, signOutAtom, userAtom } from './session';

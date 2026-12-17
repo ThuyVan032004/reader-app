@@ -16,7 +16,7 @@ const noteSchema = yup.object({
   content: yup.string().trim().required('Write a note first.'),
 });
 
-export type SelectionPanelProps = {
+export interface SelectionPanelProps {
   book: Pick<ReaderBook, 'id' | 'format'>;
   textSelection: TextSelection | null;
   highlightEnabled: boolean;
@@ -28,7 +28,7 @@ export type SelectionPanelProps = {
   onRemoveHighlight: (id: string) => void;
   onRemoveNote: (id: string) => void;
   onClose: () => void;
-};
+}
 
 export function SelectionPanel({
   book,

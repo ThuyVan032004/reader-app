@@ -161,6 +161,16 @@ const moduleLevelFunctionSelectors = [
   },
 ];
 
+const interfaceMessage = 'Use an interface that extends the members; `type` is only for unions of constant values.';
+
+const typeAliasSelectors = [
+  {
+    selector:
+      'TSTypeAliasDeclaration > TSIntersectionType.typeAnnotation:has(> TSTypeLiteral):not(:has(> TSTypeReference[typeArguments])):not(:has(> TSTypeReference ~ TSTypeReference))',
+    message: interfaceMessage,
+  },
+];
+
 module.exports = defineConfig([
   globalIgnores([
     'node_modules/**',
@@ -175,6 +185,7 @@ module.exports = defineConfig([
     '.idea/**',
     'package-lock.json',
     'assets/**/*.json',
+    'src/lib/db/migrations/**',
   ]),
   expoConfig,
   eslintPluginPrettierRecommended,
@@ -186,6 +197,8 @@ module.exports = defineConfig([
     files: CODE_FILES,
     rules: {
       'max-lines': ['error', { max: 500, skipBlankLines: false, skipComments: false }],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+      'no-restricted-syntax': ['error', ...typeAliasSelectors],
       'no-warning-comments': ['warn', { terms: ['todo', 'fixme', 'xxx', 'hack'], location: 'start' }],
     },
   },
@@ -193,19 +206,24 @@ module.exports = defineConfig([
     files: STYLED_SOURCE_FILES,
     ignores: ['src/constants/**'],
     rules: {
-      'no-restricted-syntax': ['error', ...styleLiteralSelectors],
+      'no-restricted-syntax': ['error', ...styleLiteralSelectors, ...typeAliasSelectors],
     },
   },
   {
     files: [COVER_PALETTE_FILE],
     rules: {
-      'no-restricted-syntax': ['error', ...functionalColorSelectors, ...numericStyleSelectors],
+      'no-restricted-syntax': ['error', ...functionalColorSelectors, ...numericStyleSelectors, ...typeAliasSelectors],
     },
   },
   {
     files: SCREEN_COMPONENT_FILES,
     rules: {
-      'no-restricted-syntax': ['error', ...styleLiteralSelectors, ...moduleLevelFunctionSelectors],
+      'no-restricted-syntax': [
+        'error',
+        ...styleLiteralSelectors,
+        ...moduleLevelFunctionSelectors,
+        ...typeAliasSelectors,
+      ],
     },
   },
   {

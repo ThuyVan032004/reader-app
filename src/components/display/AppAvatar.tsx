@@ -4,10 +4,10 @@ import { getUsernameFirstLetters } from '@/utils/user';
 import { View } from 'react-native';
 import { AppText } from '../texts';
 
-export type AppAvatarProps = {
+export interface AppAvatarProps {
   name: string;
   size?: number;
-};
+}
 
 export function AppAvatar({ name, size = 40 }: AppAvatarProps) {
   const colors = useTheme();

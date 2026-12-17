@@ -1,4 +1,4 @@
-export type AppColors = {
+export interface AppColors {
   accent: string;
   accentInk: string;
   accentSoft: string;
@@ -13,4 +13,4 @@ export type AppColors = {
   sageSoft: string;
   surface: string;
   surfaceSunken: string;
-};
+}

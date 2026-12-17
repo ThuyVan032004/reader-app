@@ -8,10 +8,10 @@ import { BookCover } from './BookCover';
 import { getBookStatus, getStatusLabel } from '../shelf.helper';
 import { styles } from './styles';
 
-export type ShelfCardProps = {
+export interface ShelfCardProps {
   book: Book;
   onPress: () => void;
-};
+}
 
 export function ShelfCard({ book, onPress }: ShelfCardProps) {
   const colors = useTheme();

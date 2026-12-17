@@ -6,10 +6,10 @@ import { useTheme } from '@/hooks';
 import { ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
-export type EmptyShelfProps = {
+export interface EmptyShelfProps {
   query: string;
   onClearOrAdd: () => void;
-};
+}
 
 export function EmptyShelf({ query, onClearOrAdd }: EmptyShelfProps) {
   const colors = useTheme();

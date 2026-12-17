@@ -5,9 +5,9 @@ import { ShelfCard } from './ShelfCard';
 import { openReader } from '../shelf.helper';
 import { styles } from './styles';
 
-export type ShelfGridProps = {
+export interface ShelfGridProps {
   books: Book[];
-};
+}
 
 export function ShelfGrid({ books }: ShelfGridProps) {
   return (

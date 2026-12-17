@@ -7,10 +7,10 @@ import { styles } from './styles';
 
 import type { ReadingGoal, StreakStatistics } from '../types';
 
-export type StreakCardProps = {
+export interface StreakCardProps {
   stats: StreakStatistics;
   goal: ReadingGoal;
-};
+}
 
 export function StreakCard({ stats, goal }: StreakCardProps) {
   return (

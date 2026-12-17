@@ -4,11 +4,11 @@ import { DenCell } from './DenCell';
 import { styles } from './styles';
 import type { Guardian } from '../types';
 
-export type DenGridProps = {
+export interface DenGridProps {
   guardians: Guardian[];
   activeId: string | null;
   bestStreak: number;
-};
+}
 
 export function DenGrid({ guardians, activeId, bestStreak }: DenGridProps) {
   return (

@@ -7,12 +7,12 @@ import { useTheme } from '@/hooks';
 // Package typings lose `props` under React 19 types (TS2607/TS2786).
 const SegmentedControl = NativeSegmentedControl as unknown as ComponentType<SegmentedControlProps>;
 
-type AppSegmentedControlProps = {
+interface AppSegmentedControlProps {
   values: readonly string[];
   selectedIndex: number;
   onChange: (index: number) => void;
   accessibilityLabel?: string;
-};
+}
 
 export function AppSegmentedControl({ values, selectedIndex, onChange, accessibilityLabel }: AppSegmentedControlProps) {
   const colors = useTheme();

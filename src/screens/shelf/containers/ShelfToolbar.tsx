@@ -5,12 +5,12 @@ import { useTheme } from '@/hooks';
 import { formatCountLabel, ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
-export type ShelfToolbarProps = {
+export interface ShelfToolbarProps {
   bookCount: number;
   query: string;
   onQueryChange: (value: string) => void;
   onAdd: () => void;
-};
+}
 
 export function ShelfToolbar({ bookCount, query, onQueryChange, onAdd }: ShelfToolbarProps) {
   const colors = useTheme();

@@ -1,16 +1,17 @@
-import { Borders } from '@/constants';
+import { Borders, DEFAULT_READING_GOAL } from '@/constants';
 import type { useTheme } from '@/hooks';
+import type { ReadingGoalState } from '@/store';
 import type { IconName } from '@/types';
 
-import type { StreakDayStatus } from './types';
+import type { ReadingGoal, StreakDayStatus, StreakStatistics } from './types';
 
-export type DayVisual = {
+export interface DayVisual {
   backgroundColor: string;
   borderColor: string;
   borderWidth: number;
   color: string;
   icon?: IconName;
-};
+}
 
 export type CalendarColors = ReturnType<typeof useTheme>;
 
@@ -82,8 +83,23 @@ export function formatMinutes(minutes: number) {
   return `${minutes} min`;
 }
 
-export function describeGoal(stats: { hasMetWeeklyGoal: boolean }, _goal: { daysPerWeek: number }) {
-  return stats.hasMetWeeklyGoal ? 'Weekly goal met.' : '3 of 5 reading days — 2 to go this week.';
+export function describeGoal(stats: Pick<StreakStatistics, 'hasMetWeeklyGoal' | 'weekDaysRead'>, goal: ReadingGoal) {
+  if (stats.hasMetWeeklyGoal) return 'Weekly goal met.';
+  const daysToGo = goal.daysPerWeek - stats.weekDaysRead;
+  return `${stats.weekDaysRead} of ${goal.daysPerWeek} reading days — ${daysToGo} to go this week.`;
+}
+
+export function resolveReadingGoal(state: ReadingGoalState) {
+  if (state.status === 'ready') return { goal: state.goal, weekDaysRead: state.weekDaysRead };
+  return { goal: DEFAULT_READING_GOAL, weekDaysRead: 0 };
+}
+
+export function weeklyGoalStatistics(weekDaysRead: number, goal: ReadingGoal) {
+  return {
+    weekDaysRead,
+    weeklyGoalProgress: Math.min(1, weekDaysRead / goal.daysPerWeek),
+    hasMetWeeklyGoal: weekDaysRead >= goal.daysPerWeek,
+  };
 }
 
 export const RhythmMetrics = {

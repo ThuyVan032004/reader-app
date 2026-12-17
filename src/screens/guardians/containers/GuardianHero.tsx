@@ -8,9 +8,9 @@ import type { Guardian } from '../types';
 import { GuardianAvatar } from './GuardianAvatar';
 import { styles } from './styles';
 
-export type GuardianHeroProps = {
+export interface GuardianHeroProps {
   guardian: Guardian;
-};
+}
 
 export function GuardianHero({ guardian }: GuardianHeroProps) {
   const colors = useTheme();

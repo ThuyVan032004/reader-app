@@ -7,13 +7,13 @@ import { useTheme } from '@/hooks';
 import type { ReaderNote } from '../types';
 import { styles } from './styles';
 
-export type NoteRowProps = {
+export interface NoteRowProps {
   note: ReaderNote;
   quote?: string;
   chapterTitle: string | null;
   onJump: () => void;
   onDelete: () => void;
-};
+}
 
 export function NoteRow({ note, quote, chapterTitle, onJump, onDelete }: NoteRowProps) {
   const colors = useTheme();

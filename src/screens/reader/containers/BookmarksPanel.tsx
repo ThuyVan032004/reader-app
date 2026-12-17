@@ -8,11 +8,11 @@ import { useTheme } from '@/hooks';
 import type { ReaderBookmark, ReaderPosition } from '../types';
 import { styles } from './styles';
 
-export type BookmarksPanelProps = {
+export interface BookmarksPanelProps {
   bookmarks: ReaderBookmark[];
   onJump: (position: ReaderPosition) => void;
   onBookmarksChange: Dispatch<SetStateAction<ReaderBookmark[]>>;
-};
+}
 
 export function BookmarksPanel({ bookmarks, onJump, onBookmarksChange }: BookmarksPanelProps) {
   const colors = useTheme();

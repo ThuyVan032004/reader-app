@@ -7,14 +7,14 @@ import type { IconName } from '@/types';
 import { ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
-export type ImportOptionItemProps = {
+export interface ImportOptionItemProps {
   icon: IconName;
   title: string;
   body: string;
   onPress: () => void;
   disabled?: boolean;
   badge?: string;
-};
+}
 
 export function ImportOptionItem({ icon, title, body, onPress, disabled = false, badge }: ImportOptionItemProps) {
   const colors = useTheme();

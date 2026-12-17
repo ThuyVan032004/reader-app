@@ -12,11 +12,11 @@ import { OutlineRow } from './OutlineRow';
 import { pluralize, countSections } from '../reader.helper';
 import { styles } from './styles';
 
-export type ContentsPanelProps = {
+export interface ContentsPanelProps {
   toc: TocEntry[];
   position: ReaderPosition;
   onSelect: (target: ReaderPosition) => void;
-};
+}
 
 export function ContentsPanel({ toc, position, onSelect }: ContentsPanelProps) {
   const colors = useTheme();

@@ -2,12 +2,12 @@ import { Switch } from 'react-native';
 
 import { useTheme } from '@/hooks';
 
-type AppSwitchProps = {
+interface AppSwitchProps {
   value: boolean;
   onChange: (value: boolean) => void;
   disabled?: boolean;
   accessibilityLabel?: string;
-};
+}
 
 export function AppSwitch({ value, onChange, disabled, accessibilityLabel }: AppSwitchProps) {
   const colors = useTheme();

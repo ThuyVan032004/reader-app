@@ -8,13 +8,13 @@ import type { ReaderToolSheet, ReadingPalette } from '@/constants';
 import type { SheetName } from '../types';
 import { styles } from './styles';
 
-export type ReaderToolbarProps = {
+export interface ReaderToolbarProps {
   sheet: SheetName;
   bookmarkCount: number;
   annotationCount: number;
   palette: ReadingPalette;
   onOpenSheet: (sheet: ReaderToolSheet) => void;
-};
+}
 
 export function ReaderToolbar({ sheet, bookmarkCount, annotationCount, palette, onOpenSheet }: ReaderToolbarProps) {
   const insets = useSafeAreaInsets();

@@ -13,7 +13,7 @@ import { NoteRow } from './NoteRow';
 import { quoteForNote } from '../reader.helper';
 import { styles } from './styles';
 
-export type AnnotationsPanelProps = {
+export interface AnnotationsPanelProps {
   highlights: ReaderHighlight[];
   notes: ReaderNote[];
   toc: TocEntry[];
@@ -21,7 +21,7 @@ export type AnnotationsPanelProps = {
   onJump: (position: ReaderPosition) => void;
   onDeleteHighlight: (id: string) => void;
   onDeleteNote: (id: string) => void;
-};
+}
 
 export function AnnotationsPanel({
   highlights,

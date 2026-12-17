@@ -4,10 +4,10 @@ import { AppText } from '@/components';
 
 import { styles } from './styles';
 
-export type GuardianHeaderProps = {
+export interface GuardianHeaderProps {
   remaining: number;
   max: number;
-};
+}
 
 export function GuardianHeader({ remaining, max }: GuardianHeaderProps) {
   return (

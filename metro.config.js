@@ -3,11 +3,8 @@ const { getDefaultConfig } = require('expo/metro-config');
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
 
-// drizzle-orm ships ESM whose internal relative imports carry an explicit
-// `.js` extension (e.g. `export * from "./utils.js"`). With package exports
-// enabled, Metro looks `./utils.js` up in the exports map, where only `./utils`
-// exists, and fails. Strip the extension for those imports only, so packages
-// that genuinely need exports (such as @expo/log-box) keep working.
+config.resolver.sourceExts.push('sql');
+
 const defaultResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   const resolve = defaultResolveRequest || context.resolveRequest;

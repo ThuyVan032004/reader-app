@@ -5,9 +5,9 @@ import type { Book } from '../types';
 import { resolveCoverTheme } from '../shelf.helper';
 import { styles } from './styles';
 
-export type MotifProps = {
+export interface MotifProps {
   book: Book;
-};
+}
 
 const SUN = {
   discSize: 160,

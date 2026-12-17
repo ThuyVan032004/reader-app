@@ -17,7 +17,7 @@ import type { ReaderTheme } from '@/types';
 
 import { styles } from './styles';
 
-export type AppearancePanelProps = {
+export interface AppearancePanelProps {
   themeName: ReaderTheme;
   reflow: boolean;
   fontSize: number;
@@ -26,7 +26,7 @@ export type AppearancePanelProps = {
   onThemeChange: (theme: ReaderTheme) => void;
   onFontSizeChange: (fontSize: number) => void;
   onLineSpacingChange: (value: number) => void;
-};
+}
 
 export function AppearancePanel({
   themeName,

@@ -6,11 +6,11 @@ import { Text, type TextProps } from 'react-native';
 
 export type TextVariant = keyof typeof textStyles;
 
-export type AppTextProps = TextProps & {
+export interface AppTextProps extends TextProps {
   variant?: TextVariant;
   color?: keyof AppColors;
   children?: ReactNode;
-};
+}
 
 export function AppText({ variant = 'body', color = 'ink', style, children, ...rest }: AppTextProps) {
   const colors = useTheme();

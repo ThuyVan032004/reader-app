@@ -8,13 +8,13 @@ import { useTheme } from '@/hooks';
 import type { ReaderHighlight } from '../types';
 import { styles } from './styles';
 
-export type HighlightRowProps = {
+export interface HighlightRowProps {
   highlight: ReaderHighlight;
   chapterTitle: string | null;
   palette: ReadingPalette;
   onJump: () => void;
   onDelete: () => void;
-};
+}
 
 export function HighlightRow({ highlight, chapterTitle, palette, onJump, onDelete }: HighlightRowProps) {
   const colors = useTheme();

@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 
-export type BookCoverTheme = {
+export interface BookCoverTheme {
   from: string;
   to: string;
   ink: string;
   accent: string;
   motif: 'sun' | 'arch' | 'lines' | 'orbit';
-};
+}
 
 const COVER_THEMES: Record<string, BookCoverTheme> = {
   sun: { from: '#E8D9BE', to: '#D3BE97', ink: '#3D3427', accent: '#B2522E', motif: 'sun' },

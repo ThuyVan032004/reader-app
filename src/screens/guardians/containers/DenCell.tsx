@@ -8,11 +8,11 @@ import { GuardianAvatar } from './GuardianAvatar';
 import { unlockStatus } from '../guardians.helper';
 import { styles } from './styles';
 
-export type DenCellProps = {
+export interface DenCellProps {
   guardian: Guardian;
   isActive: boolean;
   bestStreak: number;
-};
+}
 
 export function DenCell({ guardian, isActive, bestStreak }: DenCellProps) {
   const colors = useTheme();
