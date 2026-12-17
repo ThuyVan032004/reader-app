@@ -55,3 +55,6 @@ figma/
 .claude/hooks/telegram.env
 .claude/hooks/.report-state.json
 .claude/hooks/telegram-report.log
+scripts/
+.vscode/
+.idea/
