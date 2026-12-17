@@ -2,12 +2,12 @@ import { StyleSheet, View } from 'react-native';
 import { Radius } from '@/constants';
 import { useTheme } from '@/hooks/useTheme';
 
-type AppProgressBarProps = {
+interface AppProgressBarProps {
   progress: number;
   height?: number;
   fillColor?: string;
   trackColor?: string;
-};
+}
 
 export function AppProgressBar({ progress, height = 6, fillColor: color, trackColor }: AppProgressBarProps) {
   const colors = useTheme();

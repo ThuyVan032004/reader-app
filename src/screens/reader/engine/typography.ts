@@ -2,14 +2,14 @@ import { ReaderReading } from '@/constants';
 
 import type { BlockKind } from '../types';
 
-export type BlockTypography = {
+export interface BlockTypography {
   fontSize: number;
   lineHeight: number;
   fontWeight: string;
   italic: boolean;
   letterSpacing: number;
   ink: 'text' | 'textSoft' | 'accent';
-};
+}
 
 const SIZE_BUMP: Record<BlockKind, number> = {
   body: 0,

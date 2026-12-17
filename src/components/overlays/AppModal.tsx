@@ -7,7 +7,7 @@ import { AppText } from '../texts/AppText';
 import { Borders, Layout, Radius, Shadows, Space } from '@/constants';
 import { useTheme } from '@/hooks';
 
-export type AppModalProps = {
+export interface AppModalProps {
   visible: boolean;
   onClose: () => void;
   title?: string;
@@ -15,7 +15,7 @@ export type AppModalProps = {
   onConfirm?: () => void;
   confirmText?: string;
   closeText?: string;
-};
+}
 
 export function AppModal({ visible, onClose, title, children, onConfirm, confirmText, closeText }: AppModalProps) {
   const colors = useTheme();

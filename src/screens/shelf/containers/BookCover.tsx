@@ -6,10 +6,10 @@ import { resolveCoverTheme } from '../shelf.helper';
 import { Motif } from './Motif';
 import { styles } from './styles';
 
-export type BookCoverProps = {
+export interface BookCoverProps {
   book: Book;
   style?: StyleProp<ViewStyle>;
-};
+}
 
 export function BookCover({ book, style }: BookCoverProps) {
   const cover = resolveCoverTheme(book.coverTheme);

@@ -2,8 +2,6 @@ import { AppColors } from '@/types';
 
 import { Borders } from '../theme';
 
-export type InputState = 'idle' | 'focused' | 'error';
-
 export const inputStyles = (colors: AppColors) => ({
   idle: {
     borderColor: colors.border,

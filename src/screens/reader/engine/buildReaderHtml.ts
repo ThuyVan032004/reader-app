@@ -7,14 +7,14 @@ import { buildReaderCss } from './readerCss';
 
 export const HIGHLIGHT_CONTEXT_CHARS = 30;
 
-export type ReaderHtmlInput = {
+export interface ReaderHtmlInput {
   file: MockBookFile;
   contentType: ContentType;
   initial: ReaderPosition | null;
   style: ReaderEngineStyle;
   highlights: ReaderEngineHighlight[];
   bottomPadding: number;
-};
+}
 
 function serialize(value: unknown) {
   return JSON.stringify(value).replace(/</g, '\\u003c');

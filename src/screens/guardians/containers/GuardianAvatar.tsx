@@ -7,12 +7,12 @@ import { useTheme } from '@/hooks';
 
 import { guardianLottie } from '../mocks';
 
-export type GuardianAvatarProps = {
+export interface GuardianAvatarProps {
   id: string;
   size?: number;
   paused?: boolean;
   style?: object;
-};
+}
 
 export function GuardianAvatar({ id, size = 96, paused = false, style }: GuardianAvatarProps) {
   const colors = useTheme();

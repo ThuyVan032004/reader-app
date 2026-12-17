@@ -3,12 +3,12 @@ import { useForm, FormProvider, type DefaultValues, type FieldValues, type Submi
 import { yupResolver } from '@hookform/resolvers/yup';
 import type { ObjectSchema } from 'yup';
 
-export type AppFormProps<T extends FieldValues> = {
+export interface AppFormProps<T extends FieldValues> {
   defaultValues?: DefaultValues<T>;
   schema?: ObjectSchema<any> | null;
   onSubmit: SubmitHandler<T>;
   children: (submit: () => void) => ReactNode;
-};
+}
 
 export function AppForm<T extends FieldValues>({ defaultValues, schema, onSubmit, children }: AppFormProps<T>) {
   const methods = useForm<T>({

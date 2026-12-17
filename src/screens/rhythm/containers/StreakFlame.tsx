@@ -7,10 +7,10 @@ import { useTheme } from '@/hooks';
 
 import { RhythmMetrics } from '../rhythm.helper';
 
-type StreakFlameProps = {
+interface StreakFlameProps {
   size?: number;
   muted?: boolean;
-};
+}
 
 export function StreakFlame({ size = 72, muted = false }: StreakFlameProps) {
   const colors = useTheme();

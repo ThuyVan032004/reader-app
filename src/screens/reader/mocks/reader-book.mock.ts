@@ -14,7 +14,10 @@ import type {
 
 type MockBook = (typeof mockBooks)[number];
 type MockChapter = MockBook['chapters'][number];
-type MockBlock = { kind: BlockKind; text: string };
+interface MockBlock {
+  kind: BlockKind;
+  text: string;
+}
 
 const DEMO_LOCATION_COUNTS: Record<string, number> = {
   'the-art-of-stillness': 208,

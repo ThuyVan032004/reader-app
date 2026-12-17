@@ -20,7 +20,7 @@ export type AppButtonVariant = keyof ReturnType<typeof buttonStyles>;
 
 export type AppButtonSize = 'md' | 'lg' | number;
 
-export type AppButtonProps = {
+export interface AppButtonProps {
   label?: string;
   iconLeft?: IconName;
   iconRight?: IconName;
@@ -36,7 +36,7 @@ export type AppButtonProps = {
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
   onPress?: (event: GestureResponderEvent) => void;
-};
+}
 
 function resolveSize(size: AppButtonSize, iconOnly: boolean) {
   if (typeof size === 'number') return size;

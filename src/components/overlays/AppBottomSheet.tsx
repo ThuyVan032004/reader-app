@@ -8,14 +8,14 @@ import { AppText } from '../texts/AppText';
 import { Borders, Control, Layout, Radius, Space } from '@/constants';
 import { useTheme } from '@/hooks';
 
-export type AppBottomSheetProps = {
+export interface AppBottomSheetProps {
   visible: boolean;
   onClose: () => void;
   title: string;
   subtitle?: string;
   footer?: ReactNode;
   children?: ReactNode;
-};
+}
 
 export function AppBottomSheet({ visible, onClose, title, subtitle, footer, children }: AppBottomSheetProps) {
   const colors = useTheme();

@@ -3,11 +3,11 @@ import type { HighlightColor, IconName, ReaderTheme } from '@/types';
 
 import { Fonts, Motion, ReaderPalettes } from './theme';
 
-export type ReaderThemeOption = {
+export interface ReaderThemeOption {
   value: ReaderTheme;
   label: string;
   icon: IconName;
-};
+}
 
 /** Page themes offered in the reader's appearance sheet. */
 export const READER_THEME_OPTIONS: ReaderThemeOption[] = [
@@ -18,11 +18,11 @@ export const READER_THEME_OPTIONS: ReaderThemeOption[] = [
 
 export type ReaderToolSheet = Exclude<SheetName, 'selection' | null>;
 
-export type ReaderToolOption = {
+export interface ReaderToolOption {
   sheet: ReaderToolSheet;
   label: string;
   icon: IconName;
-};
+}
 
 export const READER_TOOL_OPTIONS: ReaderToolOption[] = [
   { sheet: 'contents', label: 'Contents', icon: 'contents' },
@@ -114,26 +114,12 @@ export const ReaderType = {
     fontWeight: '600',
     letterSpacing: 0.3,
   },
-  chapterKicker: {
-    fontFamily: Fonts.sans,
-    fontSize: 10,
-    lineHeight: 14,
-    fontWeight: '700',
-    letterSpacing: 1.4,
-    textTransform: 'uppercase',
-  },
   chapterTitle: {
     fontFamily: Fonts.serif,
     fontSize: 30,
     lineHeight: 36,
     fontWeight: '600',
     letterSpacing: -0.5,
-  },
-  chapterSubtitle: {
-    fontFamily: Fonts.serif,
-    fontSize: 15,
-    lineHeight: 21,
-    fontStyle: 'italic',
   },
   toolLabel: {
     fontFamily: Fonts.sans,
@@ -215,7 +201,6 @@ export const ReaderLayout = {
   toolbarClearance: 170,
   toolbarMaxWidth: 520,
   railHeight: 2,
-  ornamentWidth: 32,
   quoteBorderWidth: 2,
   quoteRuleInsetTop: 5,
   quoteRuleInsetBottom: 1,
@@ -223,7 +208,6 @@ export const ReaderLayout = {
   highlightBleed: 6,
   highlightTopInset: 3,
   highlightRadius: 6,
-  scrollThrottleMs: 16,
   activeBorderWidth: 2,
   swatchBorderWidth: 2,
   badgeTop: -5,

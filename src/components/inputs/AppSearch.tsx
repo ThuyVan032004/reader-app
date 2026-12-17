@@ -5,12 +5,12 @@ import { Control, InputType, Radius, Space, inputStyles } from '@/constants';
 import { useTheme } from '@/hooks';
 import { AppIcon } from '../icons';
 
-export type AppSearchProps = {
+export interface AppSearchProps {
   value: string;
   onChangeText: (value: string) => void;
   placeholder?: string;
   accessibilityLabel?: string;
-};
+}
 
 export function AppSearch({
   value,

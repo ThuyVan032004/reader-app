@@ -12,12 +12,12 @@ import type { ReaderBook, ReaderHighlight, ReaderLocation, ReaderPosition, TextS
 import { toEngineStyle, toEngineHighlights, parseEngineMessage, isInlineDocumentUrl } from '../reader.helper';
 import { styles } from './styles';
 
-export type ReaderContentHandler = {
+export interface ReaderContentHandler {
   goTo: (position: ReaderPosition) => void;
   clearTextSelection: () => void;
-};
+}
 
-export type ReaderContentProps = {
+export interface ReaderContentProps {
   ref?: Ref<ReaderContentHandler>;
   book: ReaderBook;
   palette: ReadingPalette;
@@ -27,7 +27,7 @@ export type ReaderContentProps = {
   onToc: (entries: TocEntry[]) => void;
   onRelocated: (location: ReaderLocation) => void;
   onSelectText: (textSelection: TextSelection) => void;
-};
+}
 
 type EngineStatus = 'loading' | 'ready' | 'error';
 

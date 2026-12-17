@@ -10,3 +10,4 @@ figma/
 .idea/
 package-lock.json
 assets/**/*.json
+src/lib/db/migrations/

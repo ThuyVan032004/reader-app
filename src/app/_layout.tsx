@@ -7,7 +7,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as SplashScreen from 'expo-splash-screen';
 import { AppLayout } from '@/components';
 import { Palette } from '@/constants';
-import { useColorScheme } from '@/hooks';
+import { useColorScheme, useDatabaseMigrations } from '@/hooks';
+import { BootErrorScreen } from '@/screens';
 import { bootstrapSessionAtom, themePreferenceAtom, userAtom } from '@/store';
 
 const lightNavigationTheme = {
@@ -42,7 +43,10 @@ export default function RootLayout() {
   const user = useAtomValue(userAtom);
   const bootstrapSession = useSetAtom(bootstrapSessionAtom);
   const [ready, setReady] = useState(false);
+  const { status, failures, retry } = useDatabaseMigrations();
   const dark = scheme === 'dark';
+  const booted = ready && status === 'ready';
+  const failed = status === 'failed';
 
   useEffect(() => {
     Appearance.setColorScheme(preference === 'system' ? 'auto' : preference);
@@ -59,10 +63,18 @@ export default function RootLayout() {
   }, [bootstrapSession]);
 
   useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
+    if (booted || failed) void SplashScreen.hideAsync();
+  }, [booted, failed]);
 
-  if (!ready) return null;
+  if (failed || status === 'retrying') {
+    return (
+      <GestureHandlerRootView style={styles.root}>
+        <StatusBar style={dark ? 'light' : 'dark'} />
+        <BootErrorScreen retrying={status === 'retrying'} failedAgain={failures >= 2} onRetry={retry} />
+      </GestureHandlerRootView>
+    );
+  }
+  if (!booted) return null;
 
   return (
     <GestureHandlerRootView style={styles.root}>

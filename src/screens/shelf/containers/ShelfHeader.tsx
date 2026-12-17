@@ -3,10 +3,10 @@ import { AppAvatar, AppPressable, AppText } from '@/components';
 import { formatLongDate, greet, ShelfMetrics } from '../shelf.helper';
 import { styles } from './styles';
 
-export type ShelfHeaderProps = {
+export interface ShelfHeaderProps {
   displayName: string;
   onOpenAccount: () => void;
-};
+}
 
 export function ShelfHeader({ displayName, onOpenAccount }: ShelfHeaderProps) {
   const firstName = displayName.split(' ')[0] || 'Reader';

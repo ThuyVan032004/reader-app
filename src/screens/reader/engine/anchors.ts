@@ -9,7 +9,11 @@ import type {
   TocEntry,
 } from '../types';
 
-type CfiPoint = { spine: number; block: number; offset: number };
+interface CfiPoint {
+  spine: number;
+  block: number;
+  offset: number;
+}
 
 const POINT_CFI = /^epubcfi\(\/6\/(\d+)!\/4\/(\d+)\/1:(\d+)\)$/;
 const RANGE_CFI = /^epubcfi\(\/6\/(\d+)!\/4,\/(\d+)\/1:(\d+),\/(\d+)\/1:(\d+)\)$/;
@@ -91,10 +95,6 @@ export function isPointInRange(locator: string, cfi: string) {
     point.block > range.start.block || (point.block === range.start.block && point.offset >= range.start.offset);
   const before = point.block < range.end.block || (point.block === range.end.block && point.offset <= range.end.offset);
   return after && before;
-}
-
-export function flattenToc(entries: TocEntry[], depth = 0): (TocEntry & { depth: number })[] {
-  return entries.flatMap((entry) => [{ ...entry, depth }, ...flattenToc(entry.children, depth + 1)]);
 }
 
 export function findTocPath(entries: TocEntry[], position: ReaderPosition | null): TocEntry[] {

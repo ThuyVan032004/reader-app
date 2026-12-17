@@ -7,12 +7,12 @@ import { GuardiansMetrics } from '../guardians.helper';
 
 import { styles } from './styles';
 
-export type ShieldMathProps = {
+export interface ShieldMathProps {
   remaining: number;
   max: number;
   baseMax: number;
   usedThisCycle: number;
-};
+}
 
 export function ShieldMath({ remaining, max, baseMax, usedThisCycle }: ShieldMathProps) {
   const colors = useTheme();

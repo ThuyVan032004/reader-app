@@ -8,13 +8,13 @@ import { AppPressable } from '../buttons';
 import { AppIcon } from '../icons';
 import { AppText } from '../texts';
 
-export type AppTabBarItem = {
+export interface AppTabBarItem {
   key: string;
   label: string;
   icon: IconName;
   selected: boolean;
   onPress: () => void;
-};
+}
 
 export function AppTabBar({ items }: { items: AppTabBarItem[] }) {
   const colors = useTheme();

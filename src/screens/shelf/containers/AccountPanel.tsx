@@ -7,11 +7,11 @@ import { useColorScheme, useTheme } from '@/hooks';
 import { themePreferenceAtom } from '@/store';
 import { styles } from './styles';
 
-export type AccountPanelProps = {
+export interface AccountPanelProps {
   displayName: string;
   readingSince: string;
   onSignOut: () => void;
-};
+}
 
 export function AccountPanel({ displayName, readingSince, onSignOut }: AccountPanelProps) {
   const colors = useTheme();

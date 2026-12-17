@@ -4,12 +4,12 @@ import { ChipTone } from '@/types';
 import { Pressable, StyleSheet } from 'react-native';
 import { AppText } from '../texts';
 
-type AppChipProps = {
+interface AppChipProps {
   label: string;
   selected?: boolean;
   onPress?: () => void;
   tone?: ChipTone;
-};
+}
 
 export function AppChip({ label, selected, onPress, tone = 'neutral' }: AppChipProps) {
   const colors = useTheme();

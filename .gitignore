@@ -51,12 +51,10 @@ CLAUDE.md
 # documentation
 docs/
 figma/
-
-# local tooling and scripts
-scripts/
-.vscode/
-.idea/
 # Telegram progress reports (local secrets and state)
 .claude/hooks/telegram.env
 .claude/hooks/.report-state.json
 .claude/hooks/telegram-report.log
+scripts/
+.vscode/
+.idea/

@@ -6,13 +6,13 @@ import { useTheme } from '@/hooks';
 
 import { styles } from './styles';
 
-export type OutlineRowProps = {
+export interface OutlineRowProps {
   title: string;
   current: boolean;
   nested?: boolean;
   expanded?: boolean;
   onPress: () => void;
-};
+}
 
 export function OutlineRow({ title, current, nested, expanded, onPress }: OutlineRowProps) {
   const colors = useTheme();

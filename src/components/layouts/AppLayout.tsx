@@ -13,13 +13,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Layout, Space } from '@/constants';
 import { useTheme } from '@/hooks';
 
-export type AppLayoutProps = {
+export interface AppLayoutProps {
   children: ReactNode;
   scroll?: boolean;
   contentContainerStyle?: StyleProp<ViewStyle>;
   style?: StyleProp<ViewStyle>;
   scrollProps?: Omit<ScrollViewProps, 'contentContainerStyle' | 'style'>;
-};
+}
 
 export function AppLayout({ children, scroll = true, contentContainerStyle, style, scrollProps }: AppLayoutProps) {
   const colors = useTheme();

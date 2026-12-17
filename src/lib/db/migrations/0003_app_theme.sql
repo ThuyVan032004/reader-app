@@ -1,0 +1,1 @@
+ALTER TABLE `User` ADD `app_theme` text DEFAULT 'system' NOT NULL;

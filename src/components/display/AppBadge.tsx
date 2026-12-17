@@ -5,7 +5,7 @@ import { AppText } from '../texts';
 
 export type AppBadgeVariant = 'count' | 'tag';
 
-export type AppBadgeProps = {
+export interface AppBadgeProps {
   variant?: AppBadgeVariant;
   count?: number;
   max?: number;
@@ -14,7 +14,7 @@ export type AppBadgeProps = {
   textColor?: string;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
-};
+}
 
 function formatCount(count = 0, max: number) {
   if (count <= 0) return '';

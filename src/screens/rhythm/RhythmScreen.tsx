@@ -1,40 +1,55 @@
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { AppBottomSheet, AppButton, AppChip, AppScrollSelect, AppText } from '@/components';
 
 import { DAILY_GOAL_OPTIONS, DAYS_PER_WEEK_OPTIONS } from '@/constants';
+import { readingGoalAtom, saveReadingGoalAtom } from '@/store';
 
 import { StreakCard } from './containers/StreakCard';
 import { styles } from './containers/styles';
-import { formatMinutes } from './rhythm.helper';
+import { formatMinutes, resolveReadingGoal, weeklyGoalStatistics } from './rhythm.helper';
 
-import type { ReadingGoal, StreakStatistics } from './types';
+import type { StreakStatistics } from './types';
 
 export function RhythmScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [draftDaily, setDraftDaily] = useState(10);
   const [draftDays, setDraftDays] = useState(5);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const goalState = useAtomValue(readingGoalAtom);
+  const saveReadingGoal = useSetAtom(saveReadingGoalAtom);
 
-  const goal: ReadingGoal = { dailyMinutes: 10, daysPerWeek: 5 };
+  const { goal, weekDaysRead } = resolveReadingGoal(goalState);
   const stats: StreakStatistics = {
     currentStreak: 14,
     bestStreak: 31,
     totalReadDays: 58,
     shieldRemaining: 3,
     shieldMax: 3,
-    weeklyGoalProgress: 0.6,
-    hasMetWeeklyGoal: false,
+    ...weeklyGoalStatistics(weekDaysRead, goal),
   };
 
   function openSettings() {
     setDraftDaily(goal.dailyMinutes);
     setDraftDays(goal.daysPerWeek);
+    setSaveFailed(false);
     setSettingsOpen(true);
   }
 
-  function saveSettings() {
-    setSettingsOpen(false);
+  async function saveSettings() {
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      await saveReadingGoal({ dailyMinutes: draftDaily, daysPerWeek: draftDays });
+      setSettingsOpen(false);
+    } catch {
+      setSaveFailed(true);
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -49,14 +64,14 @@ export function RhythmScreen() {
         <AppButton iconLeft="settings" accessibilityLabel="Edit rhythm goal" variant="surface" onPress={openSettings} />
       </View>
 
-      <StreakCard stats={stats} goal={goal} />
+      {goalState.status === 'loading' ? null : <StreakCard stats={stats} goal={goal} />}
 
       <AppBottomSheet
         visible={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         title="Reading rhythm"
         subtitle="Shape a goal you can keep, not one you have to chase."
-        footer={<AppButton label="Save goal" iconLeft="check" onPress={saveSettings} />}
+        footer={<AppButton label="Save goal" iconLeft="check" disabled={saving} onPress={saveSettings} />}
       >
         <AppText variant="label" color="inkMuted" style={[styles.sheetLabel, styles.sheetLabelFirst]}>
           Minimum per reading day
@@ -91,6 +106,17 @@ export function RhythmScreen() {
         <AppText variant="caption" color="inkMuted" style={styles.sheetNote}>
           Rest days are part of the rhythm. The weekly target is what matters.
         </AppText>
+        {saveFailed ? (
+          <AppText
+            variant="caption"
+            color="danger"
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+            style={[styles.sheetLabel, styles.sheetNote]}
+          >
+            Your goal could not be saved. Try again.
+          </AppText>
+        ) : null}
       </AppBottomSheet>
     </View>
   );

@@ -6,17 +6,17 @@ import { AppPressable } from '../buttons';
 import { AppIcon } from '../icons';
 import { AppText } from '../texts';
 
-export type AppScrollSelectOption<T> = {
+export interface AppScrollSelectOption<T> {
   label: string;
   value: T;
-};
+}
 
-type AppScrollSelectProps<T> = {
+interface AppScrollSelectProps<T> {
   options: readonly AppScrollSelectOption<T>[];
   value: T;
   onChange: (value: T) => void;
   accessibilityLabel?: string;
-};
+}
 
 export function AppScrollSelect<T>({ options, value, onChange, accessibilityLabel }: AppScrollSelectProps<T>) {
   const colors = useTheme();

@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-export type AppPressableProps = {
+export interface AppPressableProps {
   children?: ReactNode;
   disabled?: boolean;
   accessibilityLabel?: string;
@@ -18,7 +18,7 @@ export type AppPressableProps = {
   style?: StyleProp<ViewStyle>;
   pressedStyle?: StyleProp<ViewStyle>;
   onPress?: (event: GestureResponderEvent) => void;
-};
+}
 
 export function AppPressable({
   children,

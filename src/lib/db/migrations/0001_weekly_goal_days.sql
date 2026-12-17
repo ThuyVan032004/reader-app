@@ -1,0 +1,1 @@
+ALTER TABLE `UserSetting` ADD `weekly_goal_days` integer NOT NULL;

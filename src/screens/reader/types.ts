@@ -4,13 +4,13 @@ export type BookFormat = 'epub' | 'pdf';
 
 export type ContentType = 'text' | 'image';
 
-export type Capabilities = {
+export interface Capabilities {
   reflow: boolean;
   highlight: boolean;
   note: boolean;
   bookmark: boolean;
   search: boolean;
-};
+}
 
 export type ReaderPosition = { kind: 'cfi'; locator: string } | { kind: 'page'; pageIndex: number };
 
@@ -20,20 +20,20 @@ export type HighlightAnchor =
 export type NoteAnchor =
   { kind: 'highlight'; highlightId: string } | { kind: 'cfi'; locator: string } | { kind: 'page'; pageIndex: number };
 
-export type TocEntry = {
+export interface TocEntry {
   id: string;
   title: string;
   target: ReaderPosition;
   children: TocEntry[];
-};
+}
 
-export type ReaderLocation = {
+export interface ReaderLocation {
   position: ReaderPosition;
   percent: number;
   page: number;
-};
+}
 
-export type ReaderHighlight = {
+export interface ReaderHighlight {
   id: string;
   bookId: string;
   anchor: HighlightAnchor;
@@ -41,62 +41,62 @@ export type ReaderHighlight = {
   contextBefore: string;
   contextAfter: string;
   color: HighlightColor;
-};
+}
 
-export type ReaderNote = {
+export interface ReaderNote {
   id: string;
   bookId: string;
   anchor: NoteAnchor;
   content: string;
-};
+}
 
-export type ReaderBookmark = {
+export interface ReaderBookmark {
   id: string;
   bookId: string;
   position: ReaderPosition;
   percent: number;
   chapterTitle: string | null;
-};
+}
 
-export type TextSelection = {
+export interface TextSelection {
   anchor: HighlightAnchor;
   position: ReaderPosition;
   quote: string;
   contextBefore: string;
   contextAfter: string;
   highlightId: string | null;
-};
+}
 
 export type BlockKind = 'body' | 'opening' | 'quote' | 'heading' | 'subheading';
 
-export type MockEpubSection = {
+export interface MockEpubSection {
   href: string;
   blocks: { kind: BlockKind; text: string }[];
-};
+}
 
-export type MockEpubFile = {
+export interface MockEpubFile {
   kind: 'epub';
   sections: MockEpubSection[];
   nav: TocEntry[];
   locationCount: number;
-};
+}
 
-export type MockPdfTextItem = {
+export interface MockPdfTextItem {
   str: string;
   hasEOL: boolean;
   kind: BlockKind;
   endsBlock: boolean;
-};
+}
 
-export type MockPdfFile = {
+export interface MockPdfFile {
   kind: 'pdf';
   pages: { items: MockPdfTextItem[] }[];
   outline: TocEntry[];
-};
+}
 
 export type MockBookFile = MockEpubFile | MockPdfFile;
 
-export type ReaderBook = {
+export interface ReaderBook {
   id: string;
   title: string;
   author: string;
@@ -105,9 +105,9 @@ export type ReaderBook = {
   pageCount: number | null;
   progress: ReaderPosition;
   file: MockBookFile;
-};
+}
 
-export type ReaderEngineStyle = {
+export interface ReaderEngineStyle {
   background: string;
   surface: string;
   text: string;
@@ -118,13 +118,13 @@ export type ReaderEngineStyle = {
   accentSoft: string;
   fontSize: number;
   lineSpacing: number;
-};
+}
 
-export type ReaderEngineHighlight = {
+export interface ReaderEngineHighlight {
   id: string;
   anchor: HighlightAnchor;
   ink: string;
-};
+}
 
 export type ReaderEngineMessage =
   | { type: 'ready' }
@@ -133,13 +133,6 @@ export type ReaderEngineMessage =
   | { type: 'select'; selection: TextSelection }
   | { type: 'pressHighlight'; id: string }
   | { type: 'error'; message: string };
-
-export type OutlineSection = {
-  id: string;
-  title: string;
-  target: ReaderPosition;
-  subsections: { id: string; title: string; target: ReaderPosition }[];
-};
 
 export type SheetName = 'contents' | 'bookmarks' | 'notes' | 'appearance' | 'selection' | null;
 

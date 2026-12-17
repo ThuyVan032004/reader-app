@@ -5,12 +5,12 @@ import { Icons } from '@/constants';
 import { useTheme } from '@/hooks';
 import { IconName } from '@/types';
 
-export type AppIconProps = {
+export interface AppIconProps {
   name: IconName;
   size?: number;
   color?: string;
   style?: StyleProp<ViewStyle>;
-};
+}
 
 export function AppIcon({ name, size = 20, color, style }: AppIconProps) {
   const colors = useTheme();

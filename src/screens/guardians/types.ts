@@ -1,4 +1,4 @@
-export type GuardianEffects = {
+export interface GuardianEffects {
   comeback?: boolean;
   bonusShields?: number;
   maxShieldsCap?: number;
@@ -10,9 +10,9 @@ export type GuardianEffects = {
   doubleGoalShield?: boolean;
   weeklyGrace?: boolean;
   perfectWeekShields?: number;
-};
+}
 
-export type Guardian = {
+export interface Guardian {
   id: string;
   name: string;
   species: string;
@@ -21,4 +21,4 @@ export type Guardian = {
   devotion: string;
   unlockAt: number;
   effects: GuardianEffects;
-};
+}

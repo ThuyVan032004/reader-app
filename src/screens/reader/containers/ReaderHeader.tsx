@@ -12,14 +12,14 @@ import { createId } from '../reader.helper';
 import type { ReaderBook, ReaderBookmark, ReaderLocation, TocEntry } from '../types';
 import { styles } from './styles';
 
-export type ReaderHeaderProps = {
+export interface ReaderHeaderProps {
   book: Pick<ReaderBook, 'id' | 'title' | 'author' | 'progress'>;
   location: ReaderLocation | null;
   toc: TocEntry[];
   bookmarks: ReaderBookmark[];
   palette: ReadingPalette;
   onBookmarksChange: Dispatch<SetStateAction<ReaderBookmark[]>>;
-};
+}
 
 export function ReaderHeader({ book, location, toc, bookmarks, palette, onBookmarksChange }: ReaderHeaderProps) {
   const insets = useSafeAreaInsets();

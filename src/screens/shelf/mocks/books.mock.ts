@@ -93,10 +93,3 @@ export const mockBooks = [
     chapters: genericChapters,
   },
 ];
-
-export const mockCovers = [
-  resolveCoverTheme('lines'),
-  resolveCoverTheme('orbit'),
-  resolveCoverTheme('sun'),
-  resolveCoverTheme('arch'),
-];

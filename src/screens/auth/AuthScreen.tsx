@@ -10,10 +10,10 @@ import { useTheme } from '@/hooks';
 import { signInAtom } from '@/store';
 import type { Mode } from '@/types';
 
-type AuthFields = {
+interface AuthFields {
   username: string;
   password: string;
-};
+}
 
 const authSchema = yup.object({
   username: yup.string().trim().required('Username is required.').min(5, 'Username needs at least 5 characters.'),
